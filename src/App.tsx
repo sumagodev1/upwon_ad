@@ -36,6 +36,7 @@ import FaqEntryEditPage from './pages/cms/homePage/FaqEntryEditPage';
 import FaqEntryViewPage from './pages/cms/homePage/FaqEntryViewPage';
 import CtaSectionPage from './pages/cms/homePage/CtaSectionPage';
 import VideoPopupPage from './pages/cms/videoPopup/VideoPopupPage';
+import ContactNumbersPage from './pages/cms/contactNumbers/ContactNumbersPage';
 
 import PagesListPage from './pages/cms/pages/PagesListPage';
 import PageEditPage from './pages/cms/pages/PageEditPage';
@@ -2149,6 +2150,7 @@ export default function App() {
           />
 
           <Route path="/cms/video-popup" element={<VideoPopupPage />} />
+          <Route path="/cms/contact-numbers" element={<ContactNumbersPage />} />
           {/*
             Social Media Links: the public site's footer, on every page. Exactly
             two tabs, because exactly two things in it are admin-driven - the

@@ -84,7 +84,7 @@
 
 import {
   LayoutDashboard, Boxes, Building2, Mail,
-  Megaphone, Users, ShieldCheck, Home, Phone, Briefcase, Handshake, Info, Share2,
+  Megaphone, Users, ShieldCheck, Home, Phone, PhoneCall, Briefcase, Handshake, Info, Share2,
   Library, Award, MonitorPlay,
   type LucideIcon,
 } from 'lucide-react';
@@ -189,6 +189,8 @@ export const navigation: NavGroup[] = [
       { label: 'Home Page', to: '/cms/home-page', icon: Home },
       // Site-wide, not a home page section: it opens on whichever page is visited first.
       { label: 'Video Popup', to: '/cms/video-popup', icon: MonitorPlay },
+      // The WhatsApp / Call buttons and the navbar's toll-free number, on every page.
+      { label: 'Contact Numbers', to: '/cms/contact-numbers', icon: PhoneCall },
       // No `to`: each product page is edited on its own screen, so the parent
       // opens the list rather than a combined one.
       { label: 'Products', icon: Boxes, children: PRODUCT_PAGES },
