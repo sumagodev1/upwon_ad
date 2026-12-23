@@ -347,7 +347,7 @@ export default function IndustriesEntryEditPage() {
  * Picks a video file. Holds the File until save, so leaving the page never
  * leaves an orphaned upload behind.
  */
-function VideoPicker({
+export function VideoPicker({
   preview,
   fileName,
   hasStored,

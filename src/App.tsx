@@ -35,6 +35,7 @@ import FaqSectionPage from './pages/cms/homePage/FaqSectionPage';
 import FaqEntryEditPage from './pages/cms/homePage/FaqEntryEditPage';
 import FaqEntryViewPage from './pages/cms/homePage/FaqEntryViewPage';
 import CtaSectionPage from './pages/cms/homePage/CtaSectionPage';
+import VideoPopupPage from './pages/cms/homePage/VideoPopupPage';
 
 import PagesListPage from './pages/cms/pages/PagesListPage';
 import PageEditPage from './pages/cms/pages/PageEditPage';
@@ -634,6 +635,7 @@ export default function App() {
             <Route path="testimonials-section" element={<TestimonialsSectionPage />} />
             <Route path="faq-section" element={<FaqSectionPage />} />
             <Route path="cta-section" element={<CtaSectionPage />} />
+            <Route path="video-popup" element={<VideoPopupPage />} />
           </Route>
 
           {/*

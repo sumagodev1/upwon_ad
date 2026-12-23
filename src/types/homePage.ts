@@ -376,3 +376,23 @@ export interface UpsertCtaSectionInput {
   buttonLabel: string;
   reportFileId?: string | null;
 }
+
+/** The first-visit video popup. One record, like the CTA band. */
+export interface VideoPopup {
+  id: string;
+  enabled: boolean;
+  /** Null means "use the Industries We Serve video". */
+  videoFileId: string | null;
+  /** The popup's own upload as a playable URL. */
+  video: string | null;
+  delaySeconds: number;
+  durationSeconds: number;
+  updatedAt: string;
+}
+
+export interface UpsertVideoPopupInput {
+  enabled: boolean;
+  videoFileId: string | null;
+  delaySeconds: number;
+  durationSeconds: number;
+}
