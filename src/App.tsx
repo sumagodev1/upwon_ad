@@ -42,6 +42,9 @@ import PagesListPage from './pages/cms/pages/PagesListPage';
 import PageEditPage from './pages/cms/pages/PageEditPage';
 
 import ErpPageLayout from './pages/cms/erpPage/ErpPageLayout';
+import ProductMediaPage from './pages/cms/productMedia/ProductMediaPage';
+import ProductMediaItemPage from './pages/cms/productMedia/ProductMediaItemPage';
+import { PRODUCT_MEDIA_PAGES } from './pages/cms/productMedia/productMediaForm';
 import ErpHeroSectionPage from './pages/cms/erpPage/HeroSectionPage';
 import ErpHeroSlideEditPage from './pages/cms/erpPage/HeroSlideEditPage';
 import ErpHeroSlideViewPage from './pages/cms/erpPage/HeroSlideViewPage';
@@ -682,6 +685,20 @@ export default function App() {
             in ErpPageLayout stays mounted while the sections change, the same
             arrangement the Home Page screen uses.
           */}
+          {/* The video and image forms, the same two on every product page. */}
+          {PRODUCT_MEDIA_PAGES.flatMap(({ product, base }) => [
+            <Route
+              key={`${product}-video`}
+              path={`${base}/video-gallery/:id`}
+              element={<ProductMediaItemPage key={`${product}-video`} product={product} kind="videos" />}
+            />,
+            <Route
+              key={`${product}-image`}
+              path={`${base}/image-gallery/:id`}
+              element={<ProductMediaItemPage key={`${product}-image`} product={product} kind="images" />}
+            />,
+          ])}
+
           {/* The FMS page, laid out the same way as the SFA-DMS one. */}
           <Route path="/cms/products/fms" element={<FmsPageLayout />}>
             <Route index element={<Navigate to="hero-section" replace />} />
@@ -693,6 +710,14 @@ export default function App() {
             <Route path="growth-section" element={<FmsGrowthSectionPage />} />
             <Route path="alternatives-section" element={<FmsAlternativesSectionPage />} />
             <Route path="outcomes-section" element={<FmsOutcomesSectionPage />} />
+            <Route
+              path="video-gallery"
+              element={<ProductMediaPage key="fms-videos" product="fms" kind="videos" />}
+            />
+            <Route
+              path="image-gallery"
+              element={<ProductMediaPage key="fms-images" product="fms" kind="images" />}
+            />
             <Route path="faq-section" element={<FmsFaqSectionPage />} />
             <Route path="cta-section" element={<FmsCtaSectionPage />} />
           </Route>
@@ -831,6 +856,14 @@ export default function App() {
             <Route path="security-section" element={<PosSecuritySectionPage />} />
             <Route path="alternatives-section" element={<PosAlternativesSectionPage />} />
             <Route path="outcomes-section" element={<PosOutcomesSectionPage />} />
+            <Route
+              path="video-gallery"
+              element={<ProductMediaPage key="pos-videos" product="pos" kind="videos" />}
+            />
+            <Route
+              path="image-gallery"
+              element={<ProductMediaPage key="pos-images" product="pos" kind="images" />}
+            />
             <Route path="faq-section" element={<PosFaqSectionPage />} />
             <Route path="cta-section" element={<PosCtaSectionPage />} />
           </Route>
@@ -955,6 +988,14 @@ export default function App() {
             <Route path="packages-section" element={<HreasyPackagesSectionPage />} />
             <Route path="alternatives-section" element={<HreasyAlternativesSectionPage />} />
             <Route path="outcomes-section" element={<HreasyOutcomesSectionPage />} />
+            <Route
+              path="video-gallery"
+              element={<ProductMediaPage key="hrms-videos" product="hrms" kind="videos" />}
+            />
+            <Route
+              path="image-gallery"
+              element={<ProductMediaPage key="hrms-images" product="hrms" kind="images" />}
+            />
             <Route path="faq-section" element={<HreasyFaqSectionPage />} />
             <Route path="cta-section" element={<HreasyCtaSectionPage />} />
           </Route>
@@ -1082,6 +1123,14 @@ export default function App() {
             <Route path="recognition-section" element={<WmsRecognitionSectionPage />} />
             <Route path="capabilities-section" element={<WmsCapabilitiesSectionPage />} />
             <Route path="outcomes-section" element={<WmsOutcomesSectionPage />} />
+            <Route
+              path="video-gallery"
+              element={<ProductMediaPage key="wms-videos" product="wms" kind="videos" />}
+            />
+            <Route
+              path="image-gallery"
+              element={<ProductMediaPage key="wms-images" product="wms" kind="images" />}
+            />
             <Route path="faq-section" element={<WmsFaqSectionPage />} />
             <Route path="cta-section" element={<WmsCtaSectionPage />} />
           </Route>
@@ -1153,6 +1202,14 @@ export default function App() {
             <Route path="proof-section" element={<VmsProofSectionPage />} />
             <Route path="capabilities-section" element={<VmsCapabilitiesSectionPage />} />
             <Route path="outcomes-section" element={<VmsOutcomesSectionPage />} />
+            <Route
+              path="video-gallery"
+              element={<ProductMediaPage key="vendor-portal-videos" product="vendor-portal" kind="videos" />}
+            />
+            <Route
+              path="image-gallery"
+              element={<ProductMediaPage key="vendor-portal-images" product="vendor-portal" kind="images" />}
+            />
             <Route path="faq-section" element={<VmsFaqSectionPage />} />
             <Route path="cta-section" element={<VmsCtaSectionPage />} />
           </Route>
@@ -1377,6 +1434,14 @@ export default function App() {
               path="establishers-section"
               element={<SfaEstablishersSectionPage />}
             />
+            <Route
+              path="video-gallery"
+              element={<ProductMediaPage key="sfa-dms-videos" product="sfa-dms" kind="videos" />}
+            />
+            <Route
+              path="image-gallery"
+              element={<ProductMediaPage key="sfa-dms-images" product="sfa-dms" kind="images" />}
+            />
             <Route path="faq-section" element={<SfaFaqSectionPage />} />
             <Route path="cta-section" element={<SfaCtaSectionPage />} />
           </Route>
@@ -1505,6 +1570,14 @@ export default function App() {
             <Route path="alternatives-section" element={<ErpAlternativesSectionPage />} />
             <Route path="outcomes-section" element={<ErpOutcomesSectionPage />} />
             <Route path="establishers-section" element={<ErpEstablishersSectionPage />} />
+            <Route
+              path="video-gallery"
+              element={<ProductMediaPage key="erp-videos" product="erp" kind="videos" />}
+            />
+            <Route
+              path="image-gallery"
+              element={<ProductMediaPage key="erp-images" product="erp" kind="images" />}
+            />
             <Route path="faq-section" element={<ErpFaqSectionPage />} />
             <Route path="cta-section" element={<ErpCtaSectionPage />} />
           </Route>

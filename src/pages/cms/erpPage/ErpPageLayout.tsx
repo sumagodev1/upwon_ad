@@ -1,6 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { Tabs } from '../../../components/ui/Tabs';
+import { PRODUCT_MEDIA_TABS } from '../productMedia/productMediaForm';
 
 /**
  * The ERP product page.
@@ -22,6 +23,7 @@ const SECTIONS = [
   { id: 'alternatives-section', label: 'Vs Alternatives' },
   { id: 'outcomes-section', label: 'Customer Outcomes' },
   { id: 'establishers-section', label: 'Trust Establishers' },
+  ...PRODUCT_MEDIA_TABS,
   { id: 'faq-section', label: 'FAQ' },
   { id: 'cta-section', label: 'CTA Section' },
 ] as const;

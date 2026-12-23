@@ -1,6 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { Tabs } from '../../../components/ui/Tabs';
+import { PRODUCT_MEDIA_TABS } from '../productMedia/productMediaForm';
 
 /**
  * The Vendor Portal (VMS) product page.
@@ -22,6 +23,7 @@ const SECTIONS = [
   { id: 'proof-section', label: 'Proof Strip' },
   { id: 'capabilities-section', label: 'Core Capabilities' },
   { id: 'outcomes-section', label: 'Customer Outcomes' },
+  ...PRODUCT_MEDIA_TABS,
   { id: 'faq-section', label: 'FAQ' },
   { id: 'cta-section', label: 'CTA Section' },
 ] as const;

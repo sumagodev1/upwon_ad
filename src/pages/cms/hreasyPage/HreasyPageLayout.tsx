@@ -1,6 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { Tabs } from '../../../components/ui/Tabs';
+import { PRODUCT_MEDIA_TABS } from '../productMedia/productMediaForm';
 
 /**
  * The HREasy product page.
@@ -34,6 +35,7 @@ const SECTIONS = [
   { id: 'packages-section', label: 'Packages' },
   { id: 'alternatives-section', label: 'Comparison' },
   { id: 'outcomes-section', label: 'Outcomes' },
+  ...PRODUCT_MEDIA_TABS,
   { id: 'faq-section', label: 'FAQ' },
   { id: 'cta-section', label: 'CTA Section' },
 ] as const;
