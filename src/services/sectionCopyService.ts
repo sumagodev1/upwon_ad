@@ -16,7 +16,16 @@ import type { HeadingLine } from '../lib/heading';
  * page has a 'faq' and so does the home page, and they are different content.
  */
 export const PAGE_SECTION_KEYS = {
-  home: ['trust', 'industries', 'values', 'integrations', 'testimonials', 'faq', 'cta'],
+  home: [
+    'trust',
+    'industries',
+    'values',
+    'integrations',
+    'outcomes',
+    'testimonials',
+    'faq',
+    'cta',
+  ],
   erp: [
     'hero',
     'trust',

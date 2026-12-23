@@ -18,6 +18,7 @@ const SECTIONS = [
   { id: 'industries-section', label: 'Industries Section' },
   { id: 'values-section', label: 'Values Section' },
   { id: 'integrations-section', label: 'Platform Integrations' },
+  { id: 'outcomes-section', label: 'Real Outcomes' },
   { id: 'testimonials-section', label: 'Client Testimonials' },
   { id: 'faq-section', label: 'FAQ' },
   { id: 'cta-section', label: 'Report CTA' },

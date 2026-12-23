@@ -285,6 +285,41 @@ export type UpdateTestimonialEntryInput = Partial<CreateTestimonialEntryInput>;
  *
  * No media fields here, unlike the other sections: the accordion is text only.
  */
+/** One card of the "Real Outcomes · Real Businesses" row. */
+export interface OutcomeEntry {
+  id: string;
+  brand: string;
+  location: string;
+  category: string;
+  /** The big figure: '35 → 200+', '18%', '₹23 L'. */
+  metricValue: string;
+  metricLabel: string;
+  /** Stored without quotation marks; the card draws those. */
+  quote: string;
+  /** Null together with storyUrl, which hides the card's link. */
+  linkLabel: string | null;
+  storyUrl: string | null;
+  displayOrder: number;
+  status: ContentStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateOutcomeEntryInput {
+  brand: string;
+  location: string;
+  category: string;
+  metricValue: string;
+  metricLabel: string;
+  quote: string;
+  linkLabel: string | null;
+  storyUrl: string | null;
+  displayOrder?: number;
+  status?: ContentStatus;
+}
+
+export type UpdateOutcomeEntryInput = Partial<CreateOutcomeEntryInput>;
+
 export interface FaqEntry {
   id: string;
   question: string;

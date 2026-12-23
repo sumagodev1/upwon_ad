@@ -28,6 +28,9 @@ import IntegrationsEntryViewPage from './pages/cms/homePage/IntegrationsEntryVie
 import TestimonialsSectionPage from './pages/cms/homePage/TestimonialsSectionPage';
 import TestimonialEntryEditPage from './pages/cms/homePage/TestimonialEntryEditPage';
 import TestimonialEntryViewPage from './pages/cms/homePage/TestimonialEntryViewPage';
+import OutcomesSectionPage from './pages/cms/homePage/OutcomesSectionPage';
+import OutcomeEntryEditPage from './pages/cms/homePage/OutcomeEntryEditPage';
+import OutcomeEntryViewPage from './pages/cms/homePage/OutcomeEntryViewPage';
 import FaqSectionPage from './pages/cms/homePage/FaqSectionPage';
 import FaqEntryEditPage from './pages/cms/homePage/FaqEntryEditPage';
 import FaqEntryViewPage from './pages/cms/homePage/FaqEntryViewPage';
@@ -627,6 +630,7 @@ export default function App() {
             <Route path="industries-section" element={<IndustriesSectionPage />} />
             <Route path="values-section" element={<ValuesSectionPage />} />
             <Route path="integrations-section" element={<IntegrationsSectionPage />} />
+            <Route path="outcomes-section" element={<OutcomesSectionPage />} />
             <Route path="testimonials-section" element={<TestimonialsSectionPage />} />
             <Route path="faq-section" element={<FaqSectionPage />} />
             <Route path="cta-section" element={<CtaSectionPage />} />
@@ -665,6 +669,8 @@ export default function App() {
             path="/cms/home-page/testimonials-section/:id/view"
             element={<TestimonialEntryViewPage />}
           />
+          <Route path="/cms/home-page/outcomes-section/:id" element={<OutcomeEntryEditPage />} />
+          <Route path="/cms/home-page/outcomes-section/:id/view" element={<OutcomeEntryViewPage />} />
           <Route path="/cms/home-page/faq-section/:id" element={<FaqEntryEditPage />} />
           <Route path="/cms/home-page/faq-section/:id/view" element={<FaqEntryViewPage />} />
 
