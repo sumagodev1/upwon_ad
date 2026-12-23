@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Save } from 'lucide-react';
+import { PageHeader } from '../../../components/layout/PageHeader';
 import { Card, CardBody, CardHeader } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
@@ -15,12 +16,13 @@ import * as fileService from '../../../services/fileService';
 import { errorMessage } from '../../../lib/http';
 import { assetUrl } from '../../../lib/assetUrl';
 import type { VideoPopup } from '../../../types/homePage';
-import { VideoPicker } from './IndustriesEntryEditPage';
+import { VideoPicker } from '../homePage/IndustriesEntryEditPage';
 
 /**
  * The popup a visitor sees once, the first time they open the website.
  *
- * One record on one screen, like the Report CTA.
+ * One record on one screen, under its own menu item because it is site-wide
+ * rather than a home page section.
  */
 
 /** Uploads carry this tag so the public file route will serve them. */
@@ -104,22 +106,39 @@ export default function VideoPopupPage() {
     void load();
   }, [load]);
 
+  const header = (
+    <PageHeader
+      title="Video Popup"
+      description="The short video new visitors see when they first open the website."
+    />
+  );
+
   if (loadError) {
     return (
-      <Card>
-        <CardBody className="flex items-center justify-between gap-3">
-          <p className="text-sm text-orange-700 dark:text-orange-400">
-            Could not load the video popup — {loadError}
-          </p>
-          <Button size="sm" variant="secondary" onClick={() => void load()}>
-            Retry
-          </Button>
-        </CardBody>
-      </Card>
+      <>
+        {header}
+        <Card>
+          <CardBody className="flex items-center justify-between gap-3">
+            <p className="text-sm text-orange-700 dark:text-orange-400">
+              Could not load the video popup — {loadError}
+            </p>
+            <Button size="sm" variant="secondary" onClick={() => void load()}>
+              Retry
+            </Button>
+          </CardBody>
+        </Card>
+      </>
     );
   }
 
-  if (!form) return <Skeleton className="h-96 rounded-2xl" />;
+  if (!form) {
+    return (
+      <>
+        {header}
+        <Skeleton className="h-96 rounded-2xl" />
+      </>
+    );
+  }
 
   const patch = (changes: Partial<Form>) =>
     setForm((current) => (current ? { ...current, ...changes } : current));
@@ -193,9 +212,10 @@ export default function VideoPopupPage() {
 
   return (
     <>
+      {header}
       <Card>
         <CardHeader
-          title="First-visit video popup"
+          title="Popup settings"
           subtitle="Shown once per browser, the first time someone opens the website. To see it again yourself, open the site in a private window."
         />
         <CardBody className="space-y-5">

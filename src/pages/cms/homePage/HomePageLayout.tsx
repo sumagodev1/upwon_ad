@@ -22,7 +22,6 @@ const SECTIONS = [
   { id: 'testimonials-section', label: 'Client Testimonials' },
   { id: 'faq-section', label: 'FAQ' },
   { id: 'cta-section', label: 'Report CTA' },
-  { id: 'video-popup', label: 'Video Popup' },
 ] as const;
 
 type SectionId = (typeof SECTIONS)[number]['id'];

@@ -85,7 +85,7 @@
 import {
   LayoutDashboard, Boxes, Building2, Mail,
   Megaphone, Users, ShieldCheck, Home, Phone, Briefcase, Handshake, Info, Share2,
-  Library, Award,
+  Library, Award, MonitorPlay,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -187,6 +187,8 @@ export const navigation: NavGroup[] = [
     label: 'Content',
     items: [
       { label: 'Home Page', to: '/cms/home-page', icon: Home },
+      // Site-wide, not a home page section: it opens on whichever page is visited first.
+      { label: 'Video Popup', to: '/cms/video-popup', icon: MonitorPlay },
       // No `to`: each product page is edited on its own screen, so the parent
       // opens the list rather than a combined one.
       { label: 'Products', icon: Boxes, children: PRODUCT_PAGES },
