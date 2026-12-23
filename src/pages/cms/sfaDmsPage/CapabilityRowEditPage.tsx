@@ -13,11 +13,9 @@ import { ConfirmDialog } from '../../../components/common/ConfirmDialog';
 import { useToast } from '../../../context/ToastContext';
 import { alternativesSection as service } from '../../../services/sfaDmsPageService';
 import { errorMessage } from '../../../lib/http';
-import { StarPicker, StarRating } from './alternativesStars';
 import { STATUS_LABELS, type ContentStatus } from '../../../types/homePage';
 import type {
   CreateSfaCapabilityRowInput,
-  SfaAlternativesColumn,
   SfaCapabilityRow,
 } from '../../../types/sfaDmsPage';
 
@@ -25,8 +23,7 @@ import type {
  * Create / edit one capability row, as a full page.
  *
  * `:id` of 'new' means create - the same sentinel the other CMS edit screens
- * use. The form is built from the grid's current columns, so a competitor
- * added yesterday appears here today with nothing scored against it.
+ * use.
  */
 
 const SECTION_PATH = '/cms/products/sfa-dms/alternatives-section';
@@ -36,8 +33,6 @@ const RULES = { parameter: { label: 'Capability', min: 2, max: 255, required: tr
 
 interface Form {
   parameter: string;
-  /** Keyed by column id. Every column is present; 0 is the dash. */
-  ratings: Record<string, number>;
   displayOrder: string;
   status: ContentStatus;
 }
@@ -79,7 +74,6 @@ export default function SfaCapabilityRowEditPage() {
 
   const [form, setForm] = useState<Form | null>(null);
   const [row, setRow] = useState<SfaCapabilityRow | null>(null);
-  const [columns, setColumns] = useState<SfaAlternativesColumn[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [touched, setTouched] = useState(false);
@@ -90,17 +84,8 @@ export default function SfaCapabilityRowEditPage() {
     let cancelled = false;
 
     const load = async () => {
-      const columnRows = await service.columns.list();
-      if (cancelled) return;
-      setColumns(columnRows);
-
-      // Every column starts at the dash, so a new competitor is visibly
-      // unscored rather than silently absent from the form.
-      const blank: Record<string, number> = {};
-      for (const column of columnRows) blank[column.id] = 0;
-
       if (isNew) {
-        setForm({ parameter: '', ratings: blank, displayOrder: '', status: 'ACTIVE' });
+        setForm({ parameter: '', displayOrder: '', status: 'ACTIVE' });
         return;
       }
       if (!id) return;
@@ -110,7 +95,6 @@ export default function SfaCapabilityRowEditPage() {
       setRow(found);
       setForm({
         parameter: found.parameter,
-        ratings: { ...blank, ...found.ratings },
         displayOrder: String(found.displayOrder),
         status: found.status,
       });
@@ -147,25 +131,11 @@ export default function SfaCapabilityRowEditPage() {
   const patch = (changes: Partial<Form>) =>
     setForm((current) => (current ? { ...current, ...changes } : current));
 
-  const setRating = (columnId: string, rating: number) =>
-    setForm((current) =>
-      current ? { ...current, ratings: { ...current.ratings, [columnId]: rating } } : current,
-    );
-
   const save = async () => {
     setSaving(true);
     try {
       const body: CreateSfaCapabilityRowInput = {
         parameter: form.parameter.trim(),
-        /*
-         * Every column is sent, zeroes included: a zero is the dash, which is a
-         * claim rather than a gap, and sending it keeps the stored row and the
-         * form in step.
-         */
-        ratings: columns.map((column) => ({
-          columnId: column.id,
-          rating: form.ratings[column.id] ?? 0,
-        })),
         status: form.status,
         ...orderField(form.displayOrder),
       };
@@ -175,7 +145,7 @@ export default function SfaCapabilityRowEditPage() {
         toast.success('Capability created');
       } else {
         await service.rows.update(id!, body);
-        toast.success('Capability updated', 'The public SFA-DMS page now shows this grid.');
+        toast.success('Capability updated', 'The public SFA-DMS page now shows this card.');
       }
       navigate(SECTION_PATH);
     } catch (err) {
@@ -194,7 +164,7 @@ export default function SfaCapabilityRowEditPage() {
           )
         }
         title={isNew ? 'New capability' : 'Edit capability'}
-        description="One row of the comparison grid, scored against every column."
+        description="One capability card on the SFA-DMS page."
         actions={
           <Button
             variant="secondary"
@@ -212,7 +182,7 @@ export default function SfaCapabilityRowEditPage() {
           <Card>
             <CardHeader
               title="The capability"
-              subtitle="What is being compared, shown in the leader column."
+              subtitle="Text after a dash or in brackets becomes the card’s smaller second line."
             />
             <CardBody>
               <Field
@@ -231,80 +201,9 @@ export default function SfaCapabilityRowEditPage() {
               </Field>
             </CardBody>
           </Card>
-
-          <Card>
-            <CardHeader
-              title="The scores"
-              subtitle="One per column. The dash means not available natively, which is a stronger claim than one star."
-            />
-            <CardBody>
-              {columns.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-cream-400 p-6 text-center text-sm text-charcoal-light dark:border-navy-700 dark:text-navy-300">
-                  The grid has no columns yet, so there is nothing to score against.
-                </p>
-              ) : (
-                <div className="divide-y divide-cream-300 dark:divide-navy-800">
-                  {columns.map((column) => (
-                    <div
-                      key={column.id}
-                      className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-                    >
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span
-                          className={`inline-flex rounded-lg px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white ${
-                            column.highlightColumn
-                              ? 'bg-orange-500'
-                              : 'bg-navy-950 dark:bg-navy-800'
-                          }`}
-                        >
-                          {column.name}
-                        </span>
-                        {column.status !== 'ACTIVE' && (
-                          <ActivePill active={false}>{STATUS_LABELS[column.status]}</ActivePill>
-                        )}
-                      </div>
-                      <StarPicker
-                        label={`Score for ${column.name}`}
-                        value={form.ratings[column.id] ?? 0}
-                        disabled={saving}
-                        onChange={(rating) => setRating(column.id, rating)}
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </CardBody>
-          </Card>
         </div>
 
         <div className="space-y-6">
-          <Card>
-            <CardHeader title="The row" subtitle="As the grid draws it." />
-            <CardBody>
-              <div className="overflow-x-auto">
-                <div className="flex min-w-max items-stretch gap-px rounded-xl bg-cream-300 p-px dark:bg-navy-800">
-                  <div className="flex min-w-[180px] items-center bg-white px-3 py-3 dark:bg-navy-950/50">
-                    <p className="text-sm text-charcoal dark:text-cream-100">
-                      {form.parameter.trim() || 'Capability'}
-                    </p>
-                  </div>
-                  {columns.map((column) => (
-                    <div
-                      key={column.id}
-                      className={`flex min-w-[92px] items-center justify-center px-3 py-3 ${
-                        column.highlightColumn
-                          ? 'bg-orange-50 dark:bg-orange-500/10'
-                          : 'bg-white dark:bg-navy-950/50'
-                      }`}
-                    >
-                      <StarRating count={form.ratings[column.id]} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </CardBody>
-          </Card>
-
           <Card>
             <CardHeader title="Placement" />
             <CardBody>
@@ -324,7 +223,7 @@ export default function SfaCapabilityRowEditPage() {
 
                 <Field
                   label="Status"
-                  hint="Inactive keeps the capability here but removes it from the live grid."
+                  hint="Inactive keeps the capability here but removes it from the live page."
                 >
                   <Select
                     value={form.status}
@@ -370,8 +269,8 @@ export default function SfaCapabilityRowEditPage() {
         title={isNew ? 'Create capability' : 'Update capability'}
         description={
           isNew
-            ? 'Are you sure you want to create this capability? It joins the grid straight away.'
-            : 'Are you sure you want to update this capability? The public SFA-DMS page will show the new scores straight away.'
+            ? 'Are you sure you want to create this capability? It joins the page straight away.'
+            : 'Are you sure you want to update this capability? The public SFA-DMS page will show the change straight away.'
         }
         confirmLabel={isNew ? 'Create' : 'Update'}
         variant="primary"

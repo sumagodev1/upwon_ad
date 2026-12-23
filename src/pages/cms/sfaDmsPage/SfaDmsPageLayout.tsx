@@ -19,7 +19,7 @@ const SECTIONS = [
   { id: 'proof-section', label: 'Proof Section' },
   { id: 'video-section', label: 'Video Section' },
   { id: 'packages-section', label: 'Packages' },
-  { id: 'alternatives-section', label: 'Alternatives' },
+  { id: 'alternatives-section', label: 'Capabilities' },
   { id: 'outcomes-section', label: 'Customer Outcomes' },
   { id: 'establishers-section', label: 'Trust Establishers' },
   { id: 'faq-section', label: 'FAQ' },

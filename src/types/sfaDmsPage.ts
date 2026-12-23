@@ -348,56 +348,12 @@ export type UpdateSfaComplianceBadgeInput = Partial<CreateSfaComplianceBadgeInpu
  * The comparison grid.
  *
  * Stored in the shared comparison tables under ('sfa-dms', 'alternatives') -
- * the same records the ERP page's grid uses, with scores instead of prose.
+ * as rows with no columns: the section shows our own capabilities only.
  */
-
-/** The three tones a summary badge can be drawn in. */
-export const COMPARISON_TONES = ['BEST', 'GOOD', 'NEUTRAL'] as const;
-
-export type ComparisonTone = (typeof COMPARISON_TONES)[number];
-
-export const TONE_LABELS: Record<ComparisonTone, string> = {
-  BEST: 'Best (orange)',
-  GOOD: 'Good (green)',
-  NEUTRAL: 'Neutral (grey)',
-};
-
-export interface SfaAlternativesSection {
-  id: string;
-  /** The header over the leader column, e.g. 'Capability'. */
-  leaderLabel: string;
-  leaderDescription: string | null;
-  status: ContentStatus;
-  updatedAt: string;
-}
-
-export interface UpsertSfaAlternativesSectionInput {
-  leaderLabel: string;
-  leaderDescription?: string | null;
-}
-
-export interface SfaAlternativesColumn {
-  id: string;
-  name: string;
-  /** Which column is ours, drawn in orange. Exactly one at a time. */
-  highlightColumn: boolean;
-  displayOrder: number;
-  status: ContentStatus;
-  updatedAt: string;
-}
-
-export interface UpsertSfaAlternativesColumnInput {
-  name: string;
-  highlightColumn: boolean;
-  displayOrder?: number;
-  status: ContentStatus;
-}
 
 export interface SfaCapabilityRow {
   id: string;
   parameter: string;
-  /** Keyed by column id. 0-5, where 0 is the dash. A column absent is a dash too. */
-  ratings: Record<string, number>;
   displayOrder: number;
   status: ContentStatus;
   updatedAt: string;
@@ -405,24 +361,11 @@ export interface SfaCapabilityRow {
 
 export interface CreateSfaCapabilityRowInput {
   parameter: string;
-  ratings: Array<{ columnId: string; rating: number }>;
   displayOrder?: number;
   status: ContentStatus;
 }
 
 export type UpdateSfaCapabilityRowInput = Partial<CreateSfaCapabilityRowInput>;
-
-export interface SfaAlternativesSummary {
-  id: string;
-  parameter: string;
-  /** Keyed by column id. */
-  cells: Record<string, { label: string; tone: ComparisonTone }>;
-}
-
-export interface UpsertSfaAlternativesSummaryInput {
-  parameter: string;
-  cells: Array<{ columnId: string; label: string; tone: ComparisonTone }>;
-}
 
 /**
  * The customer stories carousel.

@@ -348,16 +348,12 @@ import SfaEstablishersSectionPage from './pages/cms/sfaDmsPage/EstablishersSecti
 import SfaEstablishersPanelsPage from './pages/cms/sfaDmsPage/EstablishersPanelsPage';
 import SfaEstablisherBadgeEditPage from './pages/cms/sfaDmsPage/EstablisherBadgeEditPage';
 import SfaAlternativesSectionPage from './pages/cms/sfaDmsPage/AlternativesSectionPage';
-import SfaAlternativesLeaderPage from './pages/cms/sfaDmsPage/AlternativesLeaderPage';
-import SfaAlternativesColumnEditPage from './pages/cms/sfaDmsPage/AlternativesColumnEditPage';
 import SfaCapabilityRowEditPage from './pages/cms/sfaDmsPage/CapabilityRowEditPage';
-import SfaAlternativesSummaryPage from './pages/cms/sfaDmsPage/AlternativesSummaryPage';
 import SfaOutcomesSectionPage from './pages/cms/sfaDmsPage/OutcomesSectionPage';
 import SfaOutcomeButtonsPage from './pages/cms/sfaDmsPage/OutcomeButtonsPage';
 import SfaOutcomeCardEditPage from './pages/cms/sfaDmsPage/OutcomeCardEditPage';
 import SfaOutcomeCardViewPage from './pages/cms/sfaDmsPage/OutcomeCardViewPage';
 import SfaEstablisherBadgeViewPage from './pages/cms/sfaDmsPage/EstablisherBadgeViewPage';
-import SfaAlternativesColumnViewPage from './pages/cms/sfaDmsPage/AlternativesColumnViewPage';
 import SfaCapabilityRowViewPage from './pages/cms/sfaDmsPage/CapabilityRowViewPage';
 import SfaPackageFeatureViewPage from './pages/cms/sfaDmsPage/PackageFeatureViewPage';
 import ErpComparisonColumnViewPage from './pages/cms/erpPage/ComparisonColumnViewPage';
@@ -1467,18 +1463,6 @@ export default function App() {
             capability at a time, and the closing line.
           */}
           <Route
-            path="/cms/products/sfa-dms/alternatives-section/leader"
-            element={<SfaAlternativesLeaderPage />}
-          />
-          <Route
-            path="/cms/products/sfa-dms/alternatives-section/summary"
-            element={<SfaAlternativesSummaryPage />}
-          />
-          <Route
-            path="/cms/products/sfa-dms/alternatives-section/columns/:id"
-            element={<SfaAlternativesColumnEditPage />}
-          />
-          <Route
             path="/cms/products/sfa-dms/alternatives-section/rows/:id"
             element={<SfaCapabilityRowEditPage />}
           />
@@ -1501,10 +1485,6 @@ export default function App() {
           <Route
             path="/cms/products/sfa-dms/establishers-section/badges/:id/view"
             element={<SfaEstablisherBadgeViewPage />}
-          />
-          <Route
-            path="/cms/products/sfa-dms/alternatives-section/columns/:id/view"
-            element={<SfaAlternativesColumnViewPage />}
           />
           <Route
             path="/cms/products/sfa-dms/alternatives-section/rows/:id/view"

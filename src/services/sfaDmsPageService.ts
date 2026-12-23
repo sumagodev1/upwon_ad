@@ -16,9 +16,6 @@ import type {
   SfaCtaSection,
   SfaFaqEntry,
   SfaHeroSlide,
-  SfaAlternativesColumn,
-  SfaAlternativesSection,
-  SfaAlternativesSummary,
   SfaCapabilityRow,
   SfaComplianceBadge,
   SfaComplianceSection,
@@ -40,9 +37,6 @@ import type {
   UpdateSfaProofLogoInput,
   UpdateSfaProofStatInput,
   UpdateSfaVideoEntryInput,
-  UpsertSfaAlternativesColumnInput,
-  UpsertSfaAlternativesSectionInput,
-  UpsertSfaAlternativesSummaryInput,
   UpsertSfaComplianceSectionInput,
   UpsertSfaOutcomeSectionInput,
   UpsertSfaCtaSectionInput,
@@ -452,53 +446,6 @@ export const establishersSection = {
  * size would be a control with nothing to do.
  */
 export const alternativesSection = {
-  /** Null when the grid has never been set up - a normal first-run state. */
-  get: async (): Promise<SfaAlternativesSection | null> =>
-    request<SfaAlternativesSection | null>(`${BASE}/alternatives-section`),
-
-  save: async (
-    input: UpsertSfaAlternativesSectionInput,
-  ): Promise<SfaAlternativesSection> =>
-    request<SfaAlternativesSection>(`${BASE}/alternatives-section`, {
-      method: 'PUT',
-      body: input,
-    }),
-
-  columns: {
-    list: async (): Promise<SfaAlternativesColumn[]> =>
-      request<SfaAlternativesColumn[]>(`${BASE}/alternatives-section/columns`),
-
-    getById: async (id: string): Promise<SfaAlternativesColumn> =>
-      request<SfaAlternativesColumn>(`${BASE}/alternatives-section/columns/${id}`),
-
-    create: async (
-      input: UpsertSfaAlternativesColumnInput,
-    ): Promise<SfaAlternativesColumn> =>
-      request<SfaAlternativesColumn>(`${BASE}/alternatives-section/columns`, {
-        method: 'POST',
-        body: input,
-      }),
-
-    update: async (
-      id: string,
-      input: UpsertSfaAlternativesColumnInput,
-    ): Promise<SfaAlternativesColumn> =>
-      request<SfaAlternativesColumn>(`${BASE}/alternatives-section/columns/${id}`, {
-        method: 'PUT',
-        body: input,
-      }),
-
-    /** Takes the complete list of ids in their new order, so it is idempotent. */
-    reorder: async (ids: string[]): Promise<SfaAlternativesColumn[]> =>
-      request<SfaAlternativesColumn[]>(`${BASE}/alternatives-section/columns/reorder`, {
-        method: 'PUT',
-        body: { ids },
-      }),
-
-    remove: async (id: string): Promise<void> =>
-      request<void>(`${BASE}/alternatives-section/columns/${id}`, { method: 'DELETE' }),
-  },
-
   rows: {
     list: async (): Promise<SfaCapabilityRow[]> =>
       request<SfaCapabilityRow[]>(`${BASE}/alternatives-section/rows`),
@@ -535,23 +482,6 @@ export const alternativesSection = {
 
     remove: async (id: string): Promise<void> =>
       request<void>(`${BASE}/alternatives-section/rows/${id}`, { method: 'DELETE' }),
-  },
-
-  summary: {
-    /** Null when the grid has no closing line, which is a normal state. */
-    get: async (): Promise<SfaAlternativesSummary | null> =>
-      request<SfaAlternativesSummary | null>(`${BASE}/alternatives-section/summary`),
-
-    save: async (
-      input: UpsertSfaAlternativesSummaryInput,
-    ): Promise<SfaAlternativesSummary> =>
-      request<SfaAlternativesSummary>(`${BASE}/alternatives-section/summary`, {
-        method: 'PUT',
-        body: input,
-      }),
-
-    remove: async (): Promise<void> =>
-      request<void>(`${BASE}/alternatives-section/summary`, { method: 'DELETE' }),
   },
 };
 
