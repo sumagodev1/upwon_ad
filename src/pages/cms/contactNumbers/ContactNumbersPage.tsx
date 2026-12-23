@@ -22,6 +22,14 @@ import { checkPhoneLike, PHONE_MAX } from '../contact/contactForm';
 /** LABEL_MAX in the server's contact numbers validator. */
 const LABEL_MAX = 20;
 
+/** The three switches, and what each one is called in messages. */
+const SWITCHES = {
+  whatsappEnabled: 'WhatsApp button',
+  callEnabled: 'Call button',
+  tollFreeEnabled: 'toll-free number',
+} as const;
+
+type SwitchField = keyof typeof SWITCHES;
 type TextField = 'whatsappNumber' | 'callNumber' | 'tollFreeNumber' | 'tollFreeLabel';
 
 /** What the website shows today, for a server that has no record yet. */
@@ -65,6 +73,9 @@ function checkLabel(raw: string): string | null {
 export default function ContactNumbersPage() {
   const toast = useToast();
   const [form, setForm] = useState<ContactNumbersInput | null>(null);
+  /** The record as the website has it, without edits still being typed. */
+  const [stored, setStored] = useState<ContactNumbersInput | null>(null);
+  const [pendingSwitch, setPendingSwitch] = useState<SwitchField | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -73,7 +84,9 @@ export default function ContactNumbersPage() {
   const load = useCallback(async () => {
     try {
       const found = await contactNumbersService.get();
-      setForm(found ? toForm(found) : { ...DEFAULTS });
+      const next = found ? toForm(found) : { ...DEFAULTS };
+      setForm(next);
+      setStored(next);
       setLoadError(null);
     } catch (error) {
       setLoadError(errorMessage(error));
@@ -109,7 +122,7 @@ export default function ContactNumbersPage() {
     );
   }
 
-  if (!form) {
+  if (!form || !stored) {
     return (
       <>
         {header}
@@ -129,6 +142,29 @@ export default function ContactNumbersPage() {
     tollFreeLabel: checkLabel(form.tollFreeLabel),
   };
   const hasErrors = Object.values(errors).some(Boolean);
+  const unsaved = (Object.keys(errors) as TextField[]).some((name) => form[name] !== stored[name]);
+
+  /**
+   * A switch takes effect once confirmed, without the Save button. It is sent
+   * with the stored numbers, so a half-typed one is neither published nor lost.
+   */
+  const toggle = async (name: SwitchField) => {
+    const next = !stored[name];
+    setSaving(true);
+    try {
+      const saved = await contactNumbersService.save({ ...stored, [name]: next });
+      setStored(toForm(saved));
+      patch({ [name]: saved[name] } as Partial<ContactNumbersInput>);
+      toast.success(
+        `The ${SWITCHES[name]} is now ${next ? 'on' : 'off'}`,
+        'Refresh the website to see it.',
+      );
+    } catch (error) {
+      toast.error(`Could not change the ${SWITCHES[name]}`, errorMessage(error));
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const save = async () => {
     setSaving(true);
@@ -141,8 +177,9 @@ export default function ContactNumbersPage() {
         tollFreeLabel: form.tollFreeLabel.trim(),
       });
       setForm(toForm(saved));
+      setStored(toForm(saved));
       setSubmitted(false);
-      toast.success('Contact numbers saved', 'The website now uses these numbers.');
+      toast.success('Contact numbers saved', 'Refresh the website to see them.');
     } catch (error) {
       toast.error('Could not save the contact numbers', errorMessage(error));
     } finally {
@@ -176,7 +213,8 @@ export default function ContactNumbersPage() {
           <CardBody className="space-y-5">
             <Switch
               checked={form.whatsappEnabled}
-              onChange={(whatsappEnabled) => patch({ whatsappEnabled })}
+              disabled={saving}
+              onChange={() => setPendingSwitch('whatsappEnabled')}
               label="Show the WhatsApp button"
             />
             {textInput(
@@ -196,7 +234,8 @@ export default function ContactNumbersPage() {
           <CardBody className="space-y-5">
             <Switch
               checked={form.callEnabled}
-              onChange={(callEnabled) => patch({ callEnabled })}
+              disabled={saving}
+              onChange={() => setPendingSwitch('callEnabled')}
               label="Show the Call button"
             />
             {textInput(
@@ -216,7 +255,8 @@ export default function ContactNumbersPage() {
           <CardBody className="space-y-5">
             <Switch
               checked={form.tollFreeEnabled}
-              onChange={(tollFreeEnabled) => patch({ tollFreeEnabled })}
+              disabled={saving}
+              onChange={() => setPendingSwitch('tollFreeEnabled')}
               label="Show the toll-free number"
             />
             <FieldGrid>
@@ -236,10 +276,13 @@ export default function ContactNumbersPage() {
           </CardBody>
         </Card>
 
-        <div className="flex items-center justify-end gap-3">
-          {submitted && hasErrors && (
+        {/* Sticky, so Save is never below the fold while a number is unsaved. */}
+        <div className="sticky bottom-0 z-10 flex items-center justify-end gap-3 rounded-2xl border border-cream-300 bg-white px-5 py-3 shadow-sm dark:border-white/10 dark:bg-navy-900">
+          {(unsaved || (submitted && hasErrors)) && (
             <p className="mr-auto text-xs text-orange-700 dark:text-orange-400">
-              Fix the highlighted fields to continue.
+              {submitted && hasErrors
+                ? 'Fix the highlighted fields to continue.'
+                : 'You have changes that are not saved yet.'}
             </p>
           )}
           <Button
@@ -259,6 +302,22 @@ export default function ContactNumbersPage() {
           </Button>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={pendingSwitch !== null}
+        onClose={() => setPendingSwitch(null)}
+        onConfirm={() => {
+          if (pendingSwitch) void toggle(pendingSwitch);
+        }}
+        title={pendingSwitch ? `Turn ${stored[pendingSwitch] ? 'off' : 'on'} the ${SWITCHES[pendingSwitch]}` : ''}
+        description={
+          pendingSwitch && stored[pendingSwitch]
+            ? 'It will be hidden from the public website straight away. Its number is kept here.'
+            : 'It will appear on the public website straight away.'
+        }
+        confirmLabel={pendingSwitch && stored[pendingSwitch] ? 'Turn off' : 'Turn on'}
+        variant="primary"
+      />
 
       <ConfirmDialog
         open={confirmOpen}
