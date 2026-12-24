@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/cn';
 
@@ -21,7 +22,9 @@ export function Drawer({ open, onClose, title, side = 'right', width = 'w-[480px
   }, [open, onClose]);
 
   if (!open) return null;
-  return (
+  // Attached to the page body: inside a blurred or transformed ancestor, such
+  // as the top bar, `fixed` would be placed against it and not the screen.
+  return createPortal(
     <div className="fixed inset-0 z-50 animate-fade-in">
       <div className="absolute inset-0 bg-navy-950/40" onClick={onClose} />
       <aside
@@ -40,6 +43,7 @@ export function Drawer({ open, onClose, title, side = 'right', width = 'w-[480px
         <div className="flex-1 overflow-y-auto p-4">{children}</div>
         {footer && <footer className="border-t hairline p-3 flex justify-end gap-2">{footer}</footer>}
       </aside>
-    </div>
+    </div>,
+    document.body,
   );
 }

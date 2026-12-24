@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/cn';
 
@@ -25,7 +26,9 @@ export function Modal({ open, onClose, title, description, size = 'md', footer, 
   }, [open, onClose]);
 
   if (!open) return null;
-  return (
+  // Attached to the page body: inside a blurred or transformed ancestor, such
+  // as the top bar, `fixed` would be placed against it and not the screen.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in">
       <div className="absolute inset-0 bg-navy-950/60 backdrop-blur-sm" onClick={onClose} />
       <div className={cn('relative card w-full shadow-enterprise-lg', sizes[size])}>
@@ -43,6 +46,7 @@ export function Modal({ open, onClose, title, description, size = 'md', footer, 
         <div className="p-5">{children}</div>
         {footer && <div className="flex justify-end gap-2 p-4 border-t hairline">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

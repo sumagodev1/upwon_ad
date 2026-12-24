@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { cn } from '../../lib/cn';
 
 export interface ConfirmDialogProps {
@@ -38,7 +39,9 @@ export function ConfirmDialog({
     ? 'bg-orange-600 hover:bg-orange-700 text-white'
     : 'bg-navy-800 hover:bg-navy-900 text-white';
 
-  return (
+  // Attached to the page body: inside a blurred or transformed ancestor, such
+  // as the top bar, `fixed` would be placed against it and not the screen.
+  return createPortal(
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 animate-fade-in">
       <div
         className="absolute inset-0 bg-navy-950/60 backdrop-blur-sm"
@@ -84,6 +87,7 @@ export function ConfirmDialog({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
