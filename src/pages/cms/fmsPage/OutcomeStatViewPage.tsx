@@ -117,7 +117,7 @@ export default function FmsOutcomeStatViewPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Card>
           <CardHeader
             title="The figure"
@@ -127,7 +127,7 @@ export default function FmsOutcomeStatViewPage() {
             {/* The whole row, with this one picked out - a figure only means
                 something beside the two it sits with. */}
             {story && story.stats.length > 0 ? (
-              <div className="grid max-w-lg grid-cols-3 gap-4 rounded-2xl border border-cream-300 bg-white p-6 dark:border-navy-800">
+              <div className="grid max-w-lg grid-cols-1 gap-4 sm:grid-cols-3 rounded-2xl border border-cream-300 bg-white p-6 dark:border-navy-800">
                 {story.stats.map((row) => {
                   const isThis = row.id === stat.id;
                   return (
@@ -193,7 +193,7 @@ function ViewSkeleton() {
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-8 w-64" />
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Skeleton className="h-56 rounded-2xl" />
         <Skeleton className="h-80 rounded-2xl" />
       </div>

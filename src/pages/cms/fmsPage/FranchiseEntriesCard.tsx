@@ -153,7 +153,7 @@ export default function FranchiseEntriesCard({
         emptyTitle={`No ${copy.noun}s yet`}
         emptyDescription={copy.emptyHint}
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         onRowClick={(row) => navigate(`${editPath}/${row.id}/view`)}
         columns={[
           {

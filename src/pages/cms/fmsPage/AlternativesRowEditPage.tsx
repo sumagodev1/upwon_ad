@@ -220,7 +220,7 @@ export default function FmsAlternativesRowEditPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <div className="space-y-6">
           <Card>
             <CardHeader
@@ -381,7 +381,7 @@ function EditSkeleton() {
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-8 w-64" />
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Skeleton className="h-[30rem] rounded-2xl" />
         <Skeleton className="h-64 rounded-2xl" />
       </div>

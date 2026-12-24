@@ -163,7 +163,7 @@ export default function SfaPackagesSectionPage() {
             : 'Add the first package to take over this section from the site’s built-in set.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

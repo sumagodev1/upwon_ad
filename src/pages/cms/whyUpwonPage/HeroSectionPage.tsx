@@ -166,7 +166,7 @@ export default function WhyUpwonHeroSectionPage() {
             : 'Add the first slide to take the hero over from the site’s built-in one.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

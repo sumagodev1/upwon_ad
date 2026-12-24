@@ -169,7 +169,7 @@ export default function VmsOutcomesSectionPage() {
             : 'Add the first tab to take the showcase over from the site’s built-in set.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

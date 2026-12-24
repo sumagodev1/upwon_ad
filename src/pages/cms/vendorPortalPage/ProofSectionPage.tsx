@@ -202,7 +202,7 @@ export default function VmsProofSectionPage() {
             : 'Add the first tile to take the strip over from the site’s built-in one.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

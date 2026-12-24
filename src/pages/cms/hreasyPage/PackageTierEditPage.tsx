@@ -289,7 +289,7 @@ export default function HreasyPackageTierEditPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <div className="space-y-6">
           <Card>
             <CardHeader title="The card" subtitle="What a visitor reads, top to bottom." />
@@ -557,7 +557,7 @@ function EditSkeleton() {
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-8 w-64" />
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Skeleton className="h-[32rem] rounded-2xl" />
         <Skeleton className="h-72 rounded-2xl" />
       </div>

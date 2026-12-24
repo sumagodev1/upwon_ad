@@ -215,7 +215,7 @@ export default function CaseStudyEditPage() {
           </>
         }
       />
-      <div className="grid gap-6 grid-cols-1 lg:grid-cols-[1fr,300px]">
+      <div className="grid gap-6 grid-cols-1 lg:grid-cols-[minmax(0,1fr),300px]">
         <Card>
           <CardBody className="pt-3">
             <Tabs<Tab>
@@ -328,7 +328,7 @@ export default function CaseStudyEditPage() {
               {tab === 'results' && (
                 <div className="space-y-3">
                   {model.results.map((m, i) => (
-                    <div key={i} className="grid grid-cols-1 md:grid-cols-[1fr,1fr,1fr,40px] gap-2">
+                    <div key={i} className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr),minmax(0,1fr),minmax(0,1fr),40px] gap-2">
                       <Input
                         placeholder="Label (e.g. Faster close)"
                         value={m.label}

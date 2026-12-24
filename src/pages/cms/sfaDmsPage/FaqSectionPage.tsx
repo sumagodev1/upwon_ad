@@ -160,7 +160,7 @@ export default function SfaFaqSectionPage() {
             : 'Add the first question to take over this section from the site’s built-in list.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

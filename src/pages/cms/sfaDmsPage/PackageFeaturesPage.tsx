@@ -210,7 +210,7 @@ export default function SfaPackageFeaturesPage() {
             : 'A package with no ticks still publishes — the pitch and the button stand on their own.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

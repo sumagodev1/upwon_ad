@@ -115,7 +115,7 @@ export default function AlternativesColumnsCard() {
         emptyTitle="No columns yet"
         emptyDescription="Add the columns first — a row is one cell per column, so there is nothing to fill in until they exist."
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         onRowClick={(row) => navigate(`${EDIT_PATH}/${row.id}/view`)}
         columns={[
           {

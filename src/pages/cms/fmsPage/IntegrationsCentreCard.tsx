@@ -159,7 +159,7 @@ export default function IntegrationsCentreCard() {
           )}
 
           <Field label="Logo" error={imageError ?? undefined} hint={spec.hint}>
-            <div className="flex items-start gap-4">
+            <div className="flex flex-wrap items-start gap-4">
               {/* Drawn on the sphere's pale core, so a white mark stays visible. */}
               <div className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border border-dashed border-cream-400 bg-white p-3 dark:border-navy-700">
                 {preview ? (
@@ -186,7 +186,7 @@ export default function IntegrationsCentreCard() {
                 )}
               </div>
 
-              <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="min-w-[10rem] flex-1 space-y-1.5">
                 <FilePicker
                   label={preview ? 'Replace image' : 'Choose image'}
                   disabled={saving}

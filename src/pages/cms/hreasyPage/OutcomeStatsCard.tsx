@@ -119,7 +119,7 @@ export default function OutcomeStatsCard({ storyId }: { storyId: string }) {
         emptyTitle="No figures yet"
         emptyDescription="Add the first figure — the card leads on these numbers."
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         onRowClick={(row) => navigate(`${editPath}/${row.id}/view`)}
         columns={[
           {

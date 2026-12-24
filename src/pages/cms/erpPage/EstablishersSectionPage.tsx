@@ -163,7 +163,7 @@ export default function ErpEstablishersSectionPage() {
             : 'Add the first badge to start the compliance panel.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

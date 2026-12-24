@@ -39,7 +39,7 @@ export default function MediaPage() {
           </Select>
         }
       />
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-[1fr,320px]">
+      <div className="grid gap-4 grid-cols-1 lg:grid-cols-[minmax(0,1fr),320px]">
         <Card>
           <CardBody>
             <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">

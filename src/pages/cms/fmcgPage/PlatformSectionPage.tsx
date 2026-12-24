@@ -171,7 +171,7 @@ export default function FmcgPlatformSectionPage() {
             : 'Add the first tile — until then this section is hidden on the public page.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

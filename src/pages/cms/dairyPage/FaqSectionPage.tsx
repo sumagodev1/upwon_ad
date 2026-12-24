@@ -161,7 +161,7 @@ export default function DairyFaqSectionPage() {
             : 'Add the first question — until then this section is hidden on the public page.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

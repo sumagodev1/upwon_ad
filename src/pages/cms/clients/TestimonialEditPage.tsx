@@ -298,7 +298,7 @@ export default function ClientsTestimonialEditPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,380px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),380px]">
         <div className="space-y-6">
           <Card>
             <CardHeader title="The quote" />
@@ -540,7 +540,7 @@ function EditSkeleton() {
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-8 w-64" />
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,380px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),380px]">
         <Skeleton className="h-96 rounded-2xl" />
         <Skeleton className="h-64 rounded-2xl" />
       </div>

@@ -218,7 +218,7 @@ export default function ClientsRosterLogoEditPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,380px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),380px]">
         <Card>
           <CardHeader title="Logo" />
           <CardBody className="space-y-4">
@@ -321,7 +321,7 @@ function EditSkeleton() {
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-8 w-64" />
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,380px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),380px]">
         <Skeleton className="h-72 rounded-2xl" />
         <Skeleton className="h-64 rounded-2xl" />
       </div>

@@ -166,7 +166,7 @@ export default function CapabilitiesPanelCard() {
         subtitle="The spices and leaves around the dark panel. It covers the whole section."
       />
       <CardBody>
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[320px,1fr]">
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[320px,minmax(0,1fr)]">
           <Field
             label={HERO_IMAGE_SPECS.spicesAgroCapabilitiesBackground.label}
             error={form.imageError ?? undefined}

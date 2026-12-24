@@ -186,7 +186,7 @@ export default function SfaVideoSectionPage() {
             : 'Add the first entry to take over this section from the site’s built-in copy.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

@@ -63,7 +63,7 @@ export default function ContactEnquiryViewPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Card className="min-w-0">
           <CardHeader title="Enquiry" subtitle="What the visitor submitted." />
           <CardBody className="space-y-5">

@@ -48,7 +48,7 @@ export default function KnowledgebaseArticleViewPage() {
         editTo={`${LIST_PATH}/${article.id}`}
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <div className="min-w-0 space-y-6">
           <Card>
             <CardHeader title="Article" subtitle="How the guide is filed on the site." />

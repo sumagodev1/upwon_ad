@@ -115,7 +115,7 @@ export default function SpicesAgroCapabilityViewPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Card>
           <CardHeader title="The capability" subtitle="As the dark panel draws it." />
           <CardBody>
@@ -176,7 +176,7 @@ function ViewSkeleton() {
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-8 w-64" />
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Skeleton className="h-72 rounded-2xl" />
         <Skeleton className="h-80 rounded-2xl" />
       </div>

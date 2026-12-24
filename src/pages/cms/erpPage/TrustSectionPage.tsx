@@ -167,7 +167,7 @@ export default function ErpTrustSectionPage() {
             : 'Add the first entry to start the trust section.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

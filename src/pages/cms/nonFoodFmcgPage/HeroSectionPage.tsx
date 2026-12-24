@@ -151,7 +151,7 @@ export default function NonFoodFmcgHeroSectionPage() {
             : 'Add the first slide — until then this section is hidden on the public page.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

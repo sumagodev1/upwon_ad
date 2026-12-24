@@ -253,7 +253,7 @@ export default function CapabilitiesPanelCard() {
           subtitle="The collage beside the capability cards. Drawn at its natural ratio."
         />
         <CardBody className="space-y-4">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
             <Field
               label="Image"
               required

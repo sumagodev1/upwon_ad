@@ -224,7 +224,7 @@ export default function PlatformPanelCard() {
         subtitle="The picture in the centre column, and the small line over the workflow list."
       />
       <CardBody>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px,1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px,minmax(0,1fr)]">
           <Field
             label={HERO_IMAGE_SPECS.engineeringPlatform.label}
             error={form.imageError ?? undefined}

@@ -166,7 +166,7 @@ export default function WmsRecognitionSectionPage() {
             : 'Add the first card to take the grid over from the site’s built-in seven.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

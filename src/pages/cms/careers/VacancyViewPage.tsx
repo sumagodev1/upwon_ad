@@ -47,7 +47,7 @@ export default function VacancyViewPage() {
         editTo={`${LIST_PATH}/${vacancy.id}`}
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <div className="min-w-0 space-y-6">
           <Card>
             <CardHeader title="Role" subtitle="The advert as the /careers page lists it." />

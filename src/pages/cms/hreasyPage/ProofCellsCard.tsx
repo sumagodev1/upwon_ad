@@ -158,7 +158,7 @@ export default function ProofCellsCard() {
             : 'Add the first column to take the bento over from the site’s built-in arrangement.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

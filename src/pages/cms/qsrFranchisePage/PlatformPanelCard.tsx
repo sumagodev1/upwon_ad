@@ -234,7 +234,7 @@ export default function PlatformPanelCard() {
         subtitle="The app picture beside the copy, the line over the workflow grid, and the line under it."
       />
       <CardBody>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px,1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px,minmax(0,1fr)]">
           <Field
             label={HERO_IMAGE_SPECS.qsrFranchisePlatformArtwork.label}
             error={form.imageError ?? undefined}

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 
 export interface TabsProps<T extends string> {
@@ -9,15 +9,29 @@ export interface TabsProps<T extends string> {
 }
 
 export function Tabs<T extends string>({ tabs, active, onChange, rightSlot }: TabsProps<T>) {
+  const stripRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef<HTMLButtonElement>(null);
+
+  // The strip scrolls sideways when the tabs do not fit, so keep the current
+  // tab in view. Only the strip moves - scrollIntoView would move the page too.
+  useEffect(() => {
+    const strip = stripRef.current;
+    const tab = activeRef.current;
+    if (!strip || !tab) return;
+    const offset = tab.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    strip.scrollLeft += offset - (strip.clientWidth - tab.clientWidth) / 2;
+  }, [active]);
+
   return (
-    <div className="flex items-center justify-between border-b hairline">
-      <div className="flex gap-1">
+    <div className="flex items-center justify-between gap-2 border-b hairline">
+      <div ref={stripRef} className="flex min-w-0 gap-1 overflow-x-auto">
         {tabs.map((t) => (
           <button
             key={t.id}
+            ref={active === t.id ? activeRef : undefined}
             onClick={() => onChange(t.id)}
             className={cn(
-              'relative px-3 py-2.5 text-sm font-medium transition-colors',
+              'relative shrink-0 whitespace-nowrap px-3 py-2.5 text-sm font-medium transition-colors',
               active === t.id
                 ? 'text-navy-900 dark:text-cream-100'
                 : 'text-charcoal-light dark:text-navy-300 hover:text-charcoal dark:hover:text-cream-100',

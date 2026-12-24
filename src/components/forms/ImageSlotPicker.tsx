@@ -55,7 +55,7 @@ export function ImageSlotPicker({
   const resettable = Boolean(slot.preview || slot.error || slot.fileId || slot.url.trim());
 
   return (
-    <div className="flex items-start gap-4">
+    <div className="flex flex-wrap items-start gap-4">
       <div
         className={`relative shrink-0 overflow-hidden rounded-xl border border-dashed bg-cream-100 dark:bg-navy-950/50 ${boxClassName} ${
           slot.error
@@ -84,7 +84,7 @@ export function ImageSlotPicker({
         )}
       </div>
 
-      <div className="min-w-0 flex-1 space-y-1.5">
+      <div className="min-w-[10rem] flex-1 space-y-1.5">
         <Button
           type="button"
           size="sm"

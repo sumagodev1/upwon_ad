@@ -221,7 +221,7 @@ export default function AboutFounderNotePage() {
         </SectionUnauthoredNotice>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Card>
           <CardHeader
             title="The note"

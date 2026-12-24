@@ -125,12 +125,12 @@ export default function SeoManagerPage() {
         }
       />
 
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-[1fr,300px]">
+      <div className="grid gap-4 grid-cols-1 lg:grid-cols-[minmax(0,1fr),300px]">
         <Card>
           <CardHeader title="Redirects" subtitle="From → To with status code" />
           <CardBody className="space-y-2">
             {redirects.map((r, i) => (
-              <div key={r.id} className="grid grid-cols-1 md:grid-cols-[1fr,1fr,120px,40px] gap-2 items-start">
+              <div key={r.id} className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr),minmax(0,1fr),120px,40px] gap-2 items-start">
                 <Field label="From" required error={errorFor(i, 'from')} hint="A path on this site, e.g. /old-pricing">
                   <Input
                     value={r.from}

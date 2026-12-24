@@ -217,7 +217,7 @@ export default function CapabilitiesPanelCard() {
         subtitle="The picture beside the row of cards, and what it shows."
       />
       <CardBody>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px,1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px,minmax(0,1fr)]">
           <Field
             label={HERO_IMAGE_SPECS.qsrFranchiseCapabilitiesArtwork.label}
             error={form.imageError ?? undefined}

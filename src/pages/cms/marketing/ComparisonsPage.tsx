@@ -187,8 +187,8 @@ export default function ComparisonsPage() {
                 />
               </Field>
             </FieldGrid>
-            <div className="border hairline rounded-xl overflow-hidden">
-              <table className="w-full text-sm">
+            <div className="border hairline rounded-xl overflow-x-auto">
+              <table className="w-full min-w-[720px] text-sm">
                 <thead className="bg-cream-100 text-xs uppercase text-charcoal-light">
                   <tr>
                     <th className="text-left px-3 py-2 font-medium">Feature</th>

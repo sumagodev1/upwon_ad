@@ -174,7 +174,7 @@ export default function ProofTilesCard() {
             : 'Add the cards first, then arrange them into columns below.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

@@ -218,7 +218,7 @@ export default function TrustPanelCard() {
         subtitle="The dashboard image under the logo marquee, and what it shows."
       />
       <CardBody>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px,1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px,minmax(0,1fr)]">
           <Field
             label={HERO_IMAGE_SPECS.spicesAgroTrustPanel.label}
             error={form.imageError ?? undefined}

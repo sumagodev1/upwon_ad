@@ -297,7 +297,7 @@ export default function ContactFormSectionPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Card>
           <CardHeader title="Copy" subtitle="The text around the enquiry form." />
           <CardBody className="space-y-4">
@@ -371,7 +371,7 @@ export default function ContactFormSectionPage() {
             title="Choices"
             subtitle="What the form offers. Each list needs at least one entry — an empty one would render as a labelled blank space."
           />
-          <CardBody className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <CardBody className="grid grid-cols-1 gap-6 xl:grid-cols-3">
             {LISTS.map((list) => (
               <Field
                 key={list.name}
@@ -461,7 +461,7 @@ export default function ContactFormSectionPage() {
 
 function FormSkeleton() {
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
       <Skeleton className="h-96 rounded-2xl" />
       <Skeleton className="h-40 rounded-2xl" />
     </div>

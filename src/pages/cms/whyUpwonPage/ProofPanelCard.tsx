@@ -217,7 +217,7 @@ export default function ProofPanelCard() {
         subtitle="The dashboard the callouts are pinned to, and what it shows."
       />
       <CardBody>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px,1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px,minmax(0,1fr)]">
           <Field
             label={HERO_IMAGE_SPECS.whyUpwonProofArtwork.label}
             error={form.imageError ?? undefined}

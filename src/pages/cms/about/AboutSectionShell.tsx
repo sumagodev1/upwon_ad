@@ -116,7 +116,7 @@ export function SectionSaveBar({
 /** The two-column shape a section form settles into, while it is being read. */
 export function SectionFormSkeleton() {
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
       <Skeleton className="h-80 rounded-2xl" />
       <Skeleton className="h-40 rounded-2xl" />
     </div>

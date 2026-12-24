@@ -114,7 +114,7 @@ export default function GrowthFeaturesCard({ tierId }: { tierId: string }) {
         emptyTitle="No ticks yet"
         emptyDescription="Add the first tick to build this tier’s feature list."
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         onRowClick={(row) => navigate(`${editPath}/${row.id}/view`)}
         columns={[
           {

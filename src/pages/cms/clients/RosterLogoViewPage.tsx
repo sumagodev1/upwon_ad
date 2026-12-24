@@ -78,7 +78,7 @@ export default function ClientsRosterLogoViewPage() {
 
   if (!logo) {
     return (
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Skeleton className="h-64 rounded-2xl" />
         <Skeleton className="h-64 rounded-2xl" />
       </div>
@@ -115,7 +115,7 @@ export default function ClientsRosterLogoViewPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Card>
           <CardHeader title="Tile" subtitle="Roughly as the marquee draws it." />
           <CardBody>

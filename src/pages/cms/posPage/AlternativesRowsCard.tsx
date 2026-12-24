@@ -136,7 +136,7 @@ export default function AlternativesRowsCard() {
             : 'Add the first criterion to take the grid over from the site’s built-in table.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         onRowClick={(row) => navigate(`${EDIT_PATH}/${row.id}/view`)}
         columns={[
           {

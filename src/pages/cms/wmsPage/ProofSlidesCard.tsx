@@ -114,7 +114,7 @@ export default function ProofSlidesCard({ cardId }: { cardId: string }) {
         emptyTitle="No slides yet"
         emptyDescription="Add the first image this card flips through."
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         onRowClick={(row) => navigate(`${editPath}/${row.id}/view`)}
         columns={[
           {

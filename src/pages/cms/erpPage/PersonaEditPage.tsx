@@ -809,7 +809,7 @@ function AvatarPicker({
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="flex items-start gap-4">
+    <div className="flex flex-wrap items-start gap-4">
       {/* A circle, matching the panel: the portrait is never shown square. */}
       <div className="relative h-16 w-16 shrink-0">
         {preview ? (
@@ -841,7 +841,7 @@ function AvatarPicker({
         )}
       </div>
 
-      <div className="min-w-0 flex-1 space-y-1.5">
+      <div className="min-w-[10rem] flex-1 space-y-1.5">
         <Button
           type="button"
           size="sm"

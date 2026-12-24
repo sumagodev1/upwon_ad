@@ -241,7 +241,7 @@ export default function ClientsNetworkStateEditPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,380px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),380px]">
         <div className="space-y-6">
           <Card>
             <CardHeader title="State" />
@@ -287,7 +287,7 @@ export default function ClientsNetworkStateEditPage() {
                 return (
                   <div
                     key={index}
-                    className="grid grid-cols-[2fr,1fr,1fr,auto] items-start gap-3"
+                    className="grid grid-cols-[minmax(0,1fr),minmax(0,1fr),auto] items-start gap-3 sm:grid-cols-[minmax(0,2fr),minmax(0,1fr),minmax(0,1fr),auto] [&>*:first-child]:col-span-3 sm:[&>*:first-child]:col-span-1 lg:grid-cols-[minmax(0,1fr),minmax(0,1fr),auto] lg:[&>*:first-child]:col-span-3 xl:grid-cols-[minmax(0,2fr),minmax(0,1fr),minmax(0,1fr),auto] xl:[&>*:first-child]:col-span-1"
                   >
                     <Field label={index === 0 ? 'City' : undefined} error={cityError?.name}>
                       <Input
@@ -393,7 +393,7 @@ function EditSkeleton() {
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-8 w-64" />
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,380px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),380px]">
         <Skeleton className="h-96 rounded-2xl" />
         <Skeleton className="h-64 rounded-2xl" />
       </div>

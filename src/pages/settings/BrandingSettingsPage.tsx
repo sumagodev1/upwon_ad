@@ -81,7 +81,7 @@ export default function BrandingSettingsPage() {
           </Button>
         }
       />
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
+      <div className="grid gap-4 grid-cols-1 xl:grid-cols-2">
         <Card>
           <CardHeader title="Logo" />
           <CardBody className="space-y-3">
@@ -111,16 +111,18 @@ export default function BrandingSettingsPage() {
                       type="color"
                       value={pickerValue(key)}
                       onChange={(e) => setColor(key, e.target.value)}
-                      className="h-9 w-12 rounded border hairline cursor-pointer"
+                      className="h-9 w-12 shrink-0 rounded border hairline cursor-pointer"
                       aria-label={`${COLOR_LABELS[key]} colour picker`}
                     />
-                    <Input
-                      value={colors[key]}
-                      invalid={!!errorFor(key)}
-                      aria-invalid={!!errorFor(key)}
-                      onBlur={() => touch(key)}
-                      onChange={(e) => setColor(key, e.target.value)}
-                    />
+                    <div className="min-w-0 flex-1">
+                      <Input
+                        value={colors[key]}
+                        invalid={!!errorFor(key)}
+                        aria-invalid={!!errorFor(key)}
+                        onBlur={() => touch(key)}
+                        onChange={(e) => setColor(key, e.target.value)}
+                      />
+                    </div>
                   </div>
                 </Field>
               ))}

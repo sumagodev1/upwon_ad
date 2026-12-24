@@ -165,7 +165,7 @@ export default function ErpOutcomesSectionPage() {
             : 'Add the first card to start the carousel.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

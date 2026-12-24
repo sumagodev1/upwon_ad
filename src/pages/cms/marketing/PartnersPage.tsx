@@ -86,7 +86,7 @@ export default function PartnersPage() {
         <CardHeader title="Directory" subtitle={`${partners.length} partners`} />
         <CardBody className="space-y-4">
           {partners.map((p, i) => (
-            <div key={p.id} className="rounded-xl border hairline p-3 grid grid-cols-1 md:grid-cols-[80px,1fr,40px] gap-3 items-start">
+            <div key={p.id} className="rounded-xl border hairline p-3 grid grid-cols-1 md:grid-cols-[80px,minmax(0,1fr),40px] gap-3 items-start">
               {/*
                 A partner added here has no logo and there is no input for one,
                 so this used to render <img src=""> - a broken image on every new

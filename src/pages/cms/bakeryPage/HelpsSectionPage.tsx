@@ -192,7 +192,7 @@ export default function BakeryHelpsSectionPage() {
             : 'Add the first diagram, then switch it live — until then this section is hidden on the public page.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

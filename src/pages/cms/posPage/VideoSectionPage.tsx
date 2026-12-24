@@ -191,7 +191,7 @@ export default function PosVideoSectionPage() {
             : 'Add the first video to take this section over from the site’s built-in one.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

@@ -81,7 +81,7 @@ export function Pagination({
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
               aria-label="Rows per page"
               className={cn(
-                'h-7 rounded border border-cream-300 bg-cream-50 px-1.5 text-xs text-charcoal',
+                'h-7 min-w-[3.75rem] rounded border border-cream-300 bg-cream-50 px-1.5 text-xs text-charcoal',
                 'outline-none hover:border-cream-400 focus:border-navy-700',
                 'dark:border-navy-800 dark:bg-navy-900 dark:text-cream-100 dark:focus:border-orange-500',
               )}

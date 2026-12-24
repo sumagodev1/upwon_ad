@@ -160,7 +160,7 @@ export default function ValuesSectionPage() {
             : 'Add the first card to take over this section from the site’s built-in grid.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

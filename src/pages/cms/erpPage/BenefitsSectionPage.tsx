@@ -168,7 +168,7 @@ export default function ErpBenefitsSectionPage() {
             : 'Add the first audience to start the section.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,
@@ -559,12 +559,12 @@ function StatsCard() {
         ) : (
           <ul className="divide-y hairline">
             {stats.map((stat, index) => (
-              <li key={stat.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+              <li key={stat.id} className="flex flex-wrap items-center gap-3 py-2.5 first:pt-0 last:pb-0">
                 <span className="w-5 shrink-0 text-xs tabular-nums text-charcoal-light dark:text-navy-300">
                   {index + 1}
                 </span>
 
-                <div className="min-w-0 flex-1">
+                <div className="min-w-[8rem] flex-1">
                   <p className="truncate text-base font-semibold tabular-nums text-charcoal dark:text-cream-100">
                     {stat.prefix ?? ''}
                     {stat.value}

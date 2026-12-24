@@ -164,7 +164,7 @@ export default function HreasyCapabilitiesSectionPage() {
             : 'Add the first module to take the section over from the site’s built-in list.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

@@ -6,8 +6,8 @@ export function TableToolbar({
   search, onSearchChange, placeholder = 'Search…', right,
 }: { search: string; onSearchChange: (v: string) => void; placeholder?: string; right?: ReactNode }) {
   return (
-    <div className="flex items-center gap-2 w-full">
-      <div className="w-64 max-w-full">
+    <div className="flex flex-wrap items-center gap-2 w-full">
+      <div className="w-full sm:w-64">
         <Input
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
@@ -15,7 +15,7 @@ export function TableToolbar({
           leftIcon={<Search className="w-4 h-4" />}
         />
       </div>
-      {right && <div className="ml-auto flex items-center gap-2">{right}</div>}
+      {right && <div className="flex flex-wrap items-center gap-2 sm:ml-auto [&>div]:flex-wrap">{right}</div>}
     </div>
   );
 }

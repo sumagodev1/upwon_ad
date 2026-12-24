@@ -94,7 +94,7 @@ function LinkEditor({
   return (
     <div className="space-y-2">
       {links.map((l, i) => (
-        <div key={l.id} className="grid grid-cols-1 md:grid-cols-[20px,1fr,1fr,40px] gap-2 items-start">
+        <div key={l.id} className="grid grid-cols-1 md:grid-cols-[20px,minmax(0,1fr),minmax(0,1fr),40px] gap-2 items-start">
           <GripVertical className="w-4 h-4 text-charcoal-light mt-7 cursor-grab" />
           <Field label="Label" required error={errorFor(i, 'label')} hint={counterFor(l.label, LABEL_RULE.max)}>
             <Input

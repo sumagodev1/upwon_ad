@@ -166,7 +166,7 @@ export default function CoveragePanelCard() {
         subtitle="Feathered into the top right of the section, behind the copy. Desktop only."
       />
       <CardBody>
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[320px,1fr]">
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[320px,minmax(0,1fr)]">
           <Field
             label={HERO_IMAGE_SPECS.engineeringCoverage.label}
             error={form.imageError ?? undefined}

@@ -152,7 +152,7 @@ export default function TrustLogosCard() {
             : 'Add the first logo — until then this section is hidden on the public page.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

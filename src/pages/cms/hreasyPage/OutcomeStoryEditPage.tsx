@@ -369,7 +369,7 @@ export default function HreasyOutcomeStoryEditPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <div className="space-y-6">
           <Card>
             <CardHeader
@@ -649,7 +649,7 @@ function ImagePicker({
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="flex items-start gap-4">
+    <div className="flex flex-wrap items-start gap-4">
       <div
         className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-cream-400 p-1 dark:border-navy-700 ${
           fit === 'cover' ? 'bg-navy-950' : 'bg-white'
@@ -686,7 +686,7 @@ function ImagePicker({
         )}
       </div>
 
-      <div className="min-w-0 flex-1 space-y-1.5">
+      <div className="min-w-[10rem] flex-1 space-y-1.5">
         <Button
           type="button"
           size="sm"
@@ -723,7 +723,7 @@ function EditSkeleton() {
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-8 w-64" />
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Skeleton className="h-[36rem] rounded-2xl" />
         <Skeleton className="h-64 rounded-2xl" />
       </div>

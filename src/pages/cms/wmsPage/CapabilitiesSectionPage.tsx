@@ -169,7 +169,7 @@ export default function WmsCapabilitiesSectionPage() {
             : 'Add the first capability to take the section over from the site’s built-in set.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

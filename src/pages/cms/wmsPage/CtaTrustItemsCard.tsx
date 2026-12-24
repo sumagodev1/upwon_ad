@@ -154,7 +154,7 @@ export default function CtaTrustItemsCard() {
             : 'Add the first reassurance to take the strip over from the site’s built-in set.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

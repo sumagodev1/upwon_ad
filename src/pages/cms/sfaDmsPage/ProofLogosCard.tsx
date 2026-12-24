@@ -152,7 +152,7 @@ export default function ProofLogosCard() {
             : 'Add the first logo to take over the marquee from the site’s built-in set.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

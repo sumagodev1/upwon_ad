@@ -139,7 +139,7 @@ export default function FmsFranchiseCategoryViewPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <div className="space-y-6">
           <Card>
             <CardHeader title="The tab" subtitle="Selected, as the row draws it." />
@@ -332,7 +332,7 @@ function ViewSkeleton() {
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-8 w-64" />
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Skeleton className="h-[40rem] rounded-2xl" />
         <Skeleton className="h-[28rem] rounded-2xl" />
       </div>

@@ -117,7 +117,7 @@ export default function ImplementationPage() {
         <CardHeader title="Timeline" subtitle={`Total ${totalWeeks} weeks`} />
         <CardBody className="space-y-3">
           {phases.map((p, i) => (
-            <div key={p.id} className="grid grid-cols-1 md:grid-cols-[1fr,120px,2fr,40px] gap-2 items-start">
+            <div key={p.id} className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr),120px,2fr,40px] gap-2 items-start">
               <Field label="Phase" required error={errorFor(i, 'name')} hint={counterFor(p.name, RULES.name.max)}>
                 <Input
                   value={p.name}

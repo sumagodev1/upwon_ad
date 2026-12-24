@@ -12,7 +12,7 @@ export function AdminShell() {
       <Sidebar />
       <div className={cn('transition-[padding] duration-200', collapsed ? 'lg:pl-16' : 'lg:pl-64')}>
         <Topbar />
-        <main className="p-4 sm:p-6 max-w-[1600px] mx-auto">
+        <main className="p-4 sm:p-6 max-w-[1600px] mx-auto break-words">
           <ErrorBoundary>
             <Outlet />
           </ErrorBoundary>

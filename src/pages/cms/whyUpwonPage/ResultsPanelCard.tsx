@@ -270,7 +270,7 @@ export default function ResultsPanelCard() {
         subtitle="What the three cards' small visuals say: the checklist, the trend chart, and the hub artwork."
       />
       <CardBody>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px,1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px,minmax(0,1fr)]">
           <Field
             label={HERO_IMAGE_SPECS.whyUpwonResultsHub.label}
             error={form.imageError ?? undefined}

@@ -255,7 +255,7 @@ export function SectionCopyCard({
 
         {open && (
           <CardBody className="border-t hairline pt-5">
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr,320px]">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr),320px]">
               <div className="space-y-4">
                 {showEyebrow && (
                   <Field

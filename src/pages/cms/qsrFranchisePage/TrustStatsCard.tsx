@@ -156,7 +156,7 @@ export default function TrustStatsCard() {
             : 'Add the first stat to take over the tiles from the site’s built-in set.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

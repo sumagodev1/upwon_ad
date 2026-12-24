@@ -508,7 +508,7 @@ function ArtworkPicker({
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="flex items-start gap-4">
+    <div className="flex flex-wrap items-start gap-4">
       {/* bg-cover and anchored right, as the live panel draws it. */}
       <div
         className="relative h-24 w-40 shrink-0 overflow-hidden rounded-xl border border-dashed border-cream-400 bg-[#fdf4ee] bg-cover bg-right dark:border-navy-700"
@@ -531,7 +531,7 @@ function ArtworkPicker({
         )}
       </div>
 
-      <div className="min-w-0 flex-1 space-y-1.5">
+      <div className="min-w-[10rem] flex-1 space-y-1.5">
         <Button
           type="button"
           size="sm"

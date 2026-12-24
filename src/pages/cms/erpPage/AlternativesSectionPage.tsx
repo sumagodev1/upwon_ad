@@ -482,7 +482,7 @@ function ColumnsCard() {
         ) : (
           <ul className="divide-y hairline">
             {columns.map((column, index) => (
-              <li key={column.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+              <li key={column.id} className="flex flex-wrap items-center gap-3 py-2.5 first:pt-0 last:pb-0">
                 <span className="w-5 shrink-0 text-xs tabular-nums text-charcoal-light dark:text-navy-300">
                   {index + 1}
                 </span>
@@ -499,7 +499,7 @@ function ColumnsCard() {
                   </span>
                 )}
 
-                <div className="min-w-0 flex-1">
+                <div className="min-w-[8rem] flex-1">
                   <p className="flex items-center gap-2 truncate text-sm font-medium text-charcoal dark:text-cream-100">
                     {column.name}
                     {column.highlightColumn && <Badge tone="orange">Highlighted</Badge>}
@@ -738,7 +738,7 @@ function LogoPicker({
   const [inputEl, setInputEl] = useState<HTMLInputElement | null>(null);
 
   return (
-    <div className="flex items-start gap-4">
+    <div className="flex flex-wrap items-start gap-4">
       {/* object-contain: a wordmark is never cropped. */}
       <div className="relative flex h-16 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-cream-400 bg-cream-100 p-2 dark:border-navy-700 dark:bg-navy-950/50">
         {preview ? (
@@ -760,7 +760,7 @@ function LogoPicker({
         )}
       </div>
 
-      <div className="min-w-0 flex-1 space-y-1.5">
+      <div className="min-w-[10rem] flex-1 space-y-1.5">
         <Button
           type="button"
           size="sm"
@@ -983,13 +983,13 @@ function CategoriesCard() {
             {categories.map((category, index) => (
               <li
                 key={category.id}
-                className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0"
+                className="flex flex-wrap items-center gap-3 py-2.5 first:pt-0 last:pb-0"
               >
                 <span className="w-5 shrink-0 text-xs tabular-nums text-charcoal-light dark:text-navy-300">
                   {index + 1}
                 </span>
 
-                <div className="min-w-0 flex-1">
+                <div className="min-w-[8rem] flex-1">
                   <p className="truncate text-sm font-medium uppercase tracking-wide text-charcoal dark:text-cream-100">
                     {category.name}
                   </p>

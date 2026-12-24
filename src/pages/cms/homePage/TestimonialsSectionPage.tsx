@@ -166,7 +166,7 @@ export default function TestimonialsSectionPage() {
             : 'Add the first testimonial to take over this section from the site’s built-in marquee.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

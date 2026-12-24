@@ -307,7 +307,7 @@ export default function BakeryTrustStatEditPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <div className="space-y-6">
           <Card>
             <CardHeader
@@ -515,7 +515,7 @@ function IconPicker({
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="flex items-start gap-4">
+    <div className="flex flex-wrap items-start gap-4">
       {/* A circle, matching the row: the edges of a wide image are cropped. */}
       <div className="relative grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-full border border-dashed border-cream-400 bg-white dark:border-navy-700">
         {preview ? (
@@ -525,7 +525,7 @@ function IconPicker({
         )}
       </div>
 
-      <div className="min-w-0 flex-1 space-y-1.5">
+      <div className="min-w-[10rem] flex-1 space-y-1.5">
         <div className="flex flex-wrap gap-2">
           <Button
             type="button"
@@ -576,7 +576,7 @@ function EditSkeleton() {
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-8 w-64" />
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),360px]">
         <Skeleton className="h-96 rounded-2xl" />
         <Skeleton className="h-80 rounded-2xl" />
       </div>

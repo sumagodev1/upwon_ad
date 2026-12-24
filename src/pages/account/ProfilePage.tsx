@@ -115,7 +115,7 @@ export default function ProfilePage() {
           </Button>
         }
       />
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-[1fr,300px]">
+      <div className="grid gap-4 grid-cols-1 lg:grid-cols-[minmax(0,1fr),300px]">
         <Card>
           <CardHeader title="Personal info" />
           <CardBody className="space-y-4">

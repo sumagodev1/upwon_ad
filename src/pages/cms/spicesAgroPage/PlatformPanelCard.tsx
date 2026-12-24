@@ -166,7 +166,7 @@ export default function PlatformPanelCard() {
         subtitle="Behind the heading and the cards. It covers the whole section."
       />
       <CardBody>
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[320px,1fr]">
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[320px,minmax(0,1fr)]">
           <Field
             label={HERO_IMAGE_SPECS.spicesAgroPlatformBackground.label}
             error={form.imageError ?? undefined}

@@ -461,7 +461,7 @@ function MediaPicker({
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="flex items-start gap-4">
+    <div className="flex flex-wrap items-start gap-4">
       <div className="relative flex h-24 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-cream-400 bg-navy-950 dark:border-navy-700">
         {preview ? (
           <>
@@ -489,7 +489,7 @@ function MediaPicker({
         )}
       </div>
 
-      <div className="min-w-0 flex-1 space-y-1.5">
+      <div className="min-w-[10rem] flex-1 space-y-1.5">
         <Button
           type="button"
           size="sm"
@@ -543,7 +543,7 @@ function ReportPicker({
   const size = fmtSize(sizeBytes);
 
   return (
-    <div className="flex items-start gap-4">
+    <div className="flex flex-wrap items-start gap-4">
       <div className="relative flex h-24 w-36 shrink-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-dashed border-cream-400 px-3 text-center dark:border-navy-700">
         {fileName ? (
           <>
@@ -573,7 +573,7 @@ function ReportPicker({
         )}
       </div>
 
-      <div className="min-w-0 flex-1 space-y-1.5">
+      <div className="min-w-[10rem] flex-1 space-y-1.5">
         <Button
           type="button"
           size="sm"

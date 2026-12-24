@@ -164,7 +164,7 @@ export default function IntegrationsSectionPage() {
             : 'Add the first logo to take over this section from the site’s built-in sphere.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,

@@ -172,7 +172,7 @@ export default function TrustPanelCard() {
     return (
       <Card className="mb-4">
         {header}
-        <CardBody className="grid grid-cols-1 gap-5 md:grid-cols-[320px,1fr]">
+        <CardBody className="grid grid-cols-1 gap-5 md:grid-cols-[320px,minmax(0,1fr)]">
           <Skeleton className="aspect-[16/9] w-full rounded-xl" />
           <Skeleton className="h-16 w-full rounded-xl" />
         </CardBody>
@@ -256,7 +256,7 @@ export default function TrustPanelCard() {
       <Card className="mb-4">
         {header}
         <CardBody className="space-y-5">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-[320px,1fr]">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-[320px,minmax(0,1fr)]">
             <Field
               label={spec.label}
               required

@@ -166,12 +166,12 @@ export default function SfaEstablishersSectionPage() {
         />
         <CardBody>
           {panelsLoading ? (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Skeleton className="h-28 rounded-2xl" />
               <Skeleton className="h-28 rounded-2xl" />
             </div>
           ) : panels ? (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {/* Left: the header over its artwork, as the live panel shows it. */}
               <div className="overflow-hidden rounded-2xl border border-cream-300 bg-cream-100 dark:border-navy-800 dark:bg-navy-950/50">
                 <div
@@ -290,7 +290,7 @@ export default function SfaEstablishersSectionPage() {
             : 'Add the first badge to take over the column from the site’s built-in set.'
         }
         actionsHeader="Actions"
-        actionsWidth="140px"
+        actionsWidth="172px"
         pagination={{
           page,
           pageSize,
@@ -418,7 +418,7 @@ export default function SfaEstablishersSectionPage() {
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cream-200 text-charcoal-light dark:bg-navy-800 dark:text-navy-300">
               <Globe className="h-5 w-5" />
             </span>
-            <p className="min-w-0 flex-1 text-sm text-charcoal-light dark:text-navy-300">
+            <p className="min-w-[12rem] flex-1 text-sm text-charcoal-light dark:text-navy-300">
               The right panel pins the same partner logos as the home page's platform
               integrations section. One list, several pages — so a partner added there appears
               here too, and there is nothing to keep in step by hand.

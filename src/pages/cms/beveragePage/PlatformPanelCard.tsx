@@ -219,7 +219,7 @@ export default function PlatformPanelCard() {
         subtitle="The banner behind the section, and the line over the workflow grid."
       />
       <CardBody>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px,1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px,minmax(0,1fr)]">
           <Field
             label={HERO_IMAGE_SPECS.beveragePlatformBackground.label}
             error={form.imageError ?? undefined}
