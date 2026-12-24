@@ -4,6 +4,7 @@ import { request, requestPaginated, type PaginationMeta } from '../lib/http';
 import type {
   ContentStatus,
   CreateOutcomeEntryInput,
+  OutcomeCaseStudy,
   OutcomeEntry,
   UpdateOutcomeEntryInput,
 } from '../types/homePage';
@@ -42,6 +43,10 @@ export const list = async ({
       sortOrder: 'asc',
     },
   });
+
+/** The case studies a card can be connected to, in the Clients page's order. */
+export const listCaseStudies = async (): Promise<OutcomeCaseStudy[]> =>
+  request<OutcomeCaseStudy[]>(`${BASE}/case-studies`);
 
 export const getById = async (id: string): Promise<OutcomeEntry> =>
   request<OutcomeEntry>(`${BASE}/${id}`);

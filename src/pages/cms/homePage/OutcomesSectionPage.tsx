@@ -218,6 +218,20 @@ export default function OutcomesSectionPage() {
             ),
           },
           {
+            key: 'caseStudy',
+            header: 'Case study',
+            width: '132px',
+            render: (row) => (
+              <span className="text-xs text-charcoal-light dark:text-navy-300">
+                {!row.caseStudy
+                  ? 'Not connected'
+                  : row.storyUrl
+                    ? 'Connected'
+                    : 'Connected, page not live'}
+              </span>
+            ),
+          },
+          {
             key: 'metric',
             header: 'Result',
             render: (row) => (

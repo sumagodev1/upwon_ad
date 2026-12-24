@@ -281,7 +281,7 @@ export default function ClientsCaseCardEditPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr,380px]">
         <div className="space-y-6">
           <Card>
-            <CardHeader title="The client" subtitle="The label, the name and the line under it." />
+            <CardHeader title="The client" subtitle="The label, the name and the line under it. Home page cards connected to this case study use the same category, name and location." />
             <CardBody className="space-y-4">
               <FieldGrid>
                 {textInput('category', 'Bakery & Confectionery', 'The small orange label at the top.')}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Save } from 'lucide-react';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { Card, CardBody, CardHeader } from '../../../components/ui/Card';
@@ -20,6 +20,7 @@ import {
   STATUS_LABELS,
   type ContentStatus,
   type CreateOutcomeEntryInput,
+  type OutcomeCaseStudy,
   type OutcomeEntry,
 } from '../../../types/homePage';
 
@@ -52,11 +53,15 @@ const RULES = {
 const STORY_URL_MAX = 500;
 
 type TextFieldName = keyof typeof RULES;
-type FieldName = TextFieldName | 'storyUrl';
+type FieldName = TextFieldName | 'storyUrl' | 'caseId';
+
+/** 'manual' is the picker's "not connected" choice; '' is "nothing chosen yet". */
+const MANUAL = 'manual';
 
 type Form = Record<FieldName, string> & { status: ContentStatus };
 
 const EMPTY: Form = {
+  caseId: '',
   brand: '',
   location: '',
   category: '',
@@ -69,6 +74,7 @@ const EMPTY: Form = {
 };
 
 const toForm = (entry: OutcomeEntry): Form => ({
+  caseId: entry.caseId ?? MANUAL,
   brand: entry.brand,
   location: entry.location,
   category: entry.category,
@@ -106,6 +112,23 @@ function validateField(name: TextFieldName, raw: string): string | null {
   return null;
 }
 
+/** What a connected card shows: the case study's details, and its own page. */
+const fromStudy = (study: OutcomeCaseStudy): Partial<Form> => ({
+  brand: study.brand,
+  location: study.location,
+  category: study.category,
+  storyUrl: study.slug ? `/clients/${study.slug}` : '',
+});
+
+/** The button's text on a connected card; its address is the case study's. */
+function validateStudyLink(form: Form, study: OutcomeCaseStudy | undefined): string | null {
+  if (!form.linkLabel.trim()) return null;
+  if (study && !study.slug) {
+    return 'This case study has no story page to link to. Leave this blank, or add a story URL to the case study first.';
+  }
+  return validateField('linkLabel', form.linkLabel);
+}
+
 /** The link is optional, but its text and its address only work as a pair. */
 function validateLink(form: Form): Pick<Record<FieldName, string | null>, 'linkLabel' | 'storyUrl'> {
   const hasLabel = form.linkLabel.trim() !== '';
@@ -133,6 +156,7 @@ export default function OutcomeEntryEditPage() {
   const [form, setForm] = useState<Form | null>(isNew ? { ...EMPTY } : null);
   const [entry, setEntry] = useState<OutcomeEntry | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [studies, setStudies] = useState<OutcomeCaseStudy[] | null>(null);
   const [saving, setSaving] = useState(false);
   const [touched, setTouched] = useState<Touched>({});
   const [submitted, setSubmitted] = useState(false);
@@ -156,20 +180,43 @@ export default function OutcomeEntryEditPage() {
     };
   }, [id, isNew]);
 
+  useEffect(() => {
+    let cancelled = false;
+    outcomesSectionService
+      .listCaseStudies()
+      .then((found) => {
+        if (!cancelled) setStudies(found);
+      })
+      .catch((error) => {
+        if (!cancelled) setLoadError(errorMessage(error));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const connected = !!form && form.caseId !== '' && form.caseId !== MANUAL;
+  const study = connected ? studies?.find((s) => s.id === form.caseId) : undefined;
+
   // Every text field's current error, recomputed each render. Cheap, and it
   // means the Save button and the inline messages can never disagree.
   const errors = useMemo(() => {
     if (!form) return {} as Record<FieldName, string | null>;
+    // A connected card's client details are the case study's, already checked there.
+    const own = (name: TextFieldName) => (connected ? null : validateField(name, form[name]));
     return {
-      brand: validateField('brand', form.brand),
-      location: validateField('location', form.location),
-      category: validateField('category', form.category),
+      caseId: form.caseId ? null : 'Choose a case study, or “Not connected”.',
+      brand: own('brand'),
+      location: own('location'),
+      category: own('category'),
       metricValue: validateField('metricValue', form.metricValue),
       metricLabel: validateField('metricLabel', form.metricLabel),
       quote: validateField('quote', form.quote),
-      ...validateLink(form),
+      ...(connected
+        ? { linkLabel: validateStudyLink(form, study), storyUrl: null }
+        : validateLink(form)),
     };
-  }, [form]);
+  }, [form, connected, study]);
 
   const hasErrors = Object.values(errors).some(Boolean);
 
@@ -189,7 +236,7 @@ export default function OutcomeEntryEditPage() {
     );
   }
 
-  if (!form) return <EditSkeleton />;
+  if (!form || !studies) return <EditSkeleton />;
 
   /** An error is shown once the field has been left, or once Save was pressed. */
   const errorFor = (name: FieldName): string | undefined =>
@@ -198,10 +245,24 @@ export default function OutcomeEntryEditPage() {
   const patch = (changes: Partial<Form>) =>
     setForm((current) => (current ? { ...current, ...changes } : current));
 
+  const chooseStudy = (caseId: string) => {
+    const next = studies.find((s) => s.id === caseId);
+    // Disconnecting keeps the details on screen as a starting point to edit.
+    if (!next) return patch({ caseId });
+    const previous = form.linkLabel.trim();
+    const suggested = !previous || previous === (study && defaultLinkLabel(study));
+    patch({
+      caseId,
+      ...fromStudy(next),
+      ...(suggested ? { linkLabel: next.slug ? defaultLinkLabel(next) : '' } : {}),
+    });
+  };
+
   const save = async () => {
     setSaving(true);
     try {
       const body: CreateOutcomeEntryInput = {
+        caseId: connected ? form.caseId : null,
         brand: form.brand.trim(),
         location: form.location.trim(),
         category: form.category.trim(),
@@ -275,13 +336,50 @@ export default function OutcomeEntryEditPage() {
 
         <div className="space-y-6">
           <Card>
-            <CardHeader title="The client" subtitle="The name and the line under it." />
+            <CardHeader
+              title="The client"
+              subtitle="Pick a case study and the card uses its client name, location, industry and page."
+            />
             <CardBody className="space-y-4">
-              {textInput('brand', 'Monginis', 'The card title.')}
-              <FieldGrid>
-                {textInput('location', 'Sambhajinagar', 'City or region.')}
-                {textInput('category', 'Bakery & Confectionery', 'Shown after the location.')}
-              </FieldGrid>
+              <Field
+                label="Case study"
+                required
+                error={errorFor('caseId')}
+                hint={
+                  connected
+                    ? 'When you edit this case study, the home page card updates by itself.'
+                    : 'Choose “Not connected” to type the client details yourself.'
+                }
+              >
+                <Select
+                  value={form.caseId}
+                  aria-label="Case study"
+                  aria-invalid={!!errorFor('caseId')}
+                  onBlur={() => setTouched((t) => ({ ...t, caseId: true }))}
+                  onChange={(e) => chooseStudy(e.target.value)}
+                >
+                  {form.caseId === '' && <option value="">Choose a case study…</option>}
+                  {studies.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.brand}
+                      {s.status === 'ACTIVE' ? '' : ' (inactive)'}
+                    </option>
+                  ))}
+                  <option value={MANUAL}>Not connected — type the details myself</option>
+                </Select>
+              </Field>
+
+              {study && <StudyDetails study={study} />}
+
+              {form.caseId === MANUAL && (
+                <>
+                  {textInput('brand', 'Monginis', 'The card title.')}
+                  <FieldGrid>
+                    {textInput('location', 'Sambhajinagar', 'City or region.')}
+                    {textInput('category', 'Bakery & Confectionery', 'Shown after the location.')}
+                  </FieldGrid>
+                </>
+              )}
             </CardBody>
           </Card>
 
@@ -315,26 +413,32 @@ export default function OutcomeEntryEditPage() {
           <Card>
             <CardHeader
               title="Link"
-              subtitle="Optional. Leave both blank to show the card without a link."
+              subtitle={
+                connected
+                  ? 'Optional. Opens the case study’s page. Leave blank to show the card without a link.'
+                  : 'Optional. Leave both blank to show the card without a link.'
+              }
             />
             <CardBody>
               <FieldGrid>
                 {textInput('linkLabel', 'Read the Monginis story', 'The words visitors click.', false)}
-                <Field
-                  label="Link address"
-                  error={errorFor('storyUrl')}
-                  hint="A site path such as /clients/monginis, or a full https:// URL."
-                >
-                  <Input
-                    value={form.storyUrl}
-                    maxLength={STORY_URL_MAX}
-                    placeholder="/clients/monginis"
-                    aria-label="Link address"
-                    aria-invalid={!!errorFor('storyUrl')}
-                    onBlur={() => setTouched((t) => ({ ...t, storyUrl: true }))}
-                    onChange={(e) => patch({ storyUrl: e.target.value })}
-                  />
-                </Field>
+                {!connected && (
+                  <Field
+                    label="Link address"
+                    error={errorFor('storyUrl')}
+                    hint="A site path such as /clients/monginis, or a full https:// URL."
+                  >
+                    <Input
+                      value={form.storyUrl}
+                      maxLength={STORY_URL_MAX}
+                      placeholder="/clients/monginis"
+                      aria-label="Link address"
+                      aria-invalid={!!errorFor('storyUrl')}
+                      onBlur={() => setTouched((t) => ({ ...t, storyUrl: true }))}
+                      onChange={(e) => patch({ storyUrl: e.target.value })}
+                    />
+                  </Field>
+                )}
               </FieldGrid>
             </CardBody>
           </Card>
@@ -401,6 +505,39 @@ export default function OutcomeEntryEditPage() {
         variant="primary"
       />
     </>
+  );
+}
+
+const defaultLinkLabel = (study: OutcomeCaseStudy): string =>
+  `Read the ${study.brand} story`.slice(0, RULES.linkLabel.max);
+
+/** The connected case study's details, read-only, with the way to edit them. */
+function StudyDetails({ study }: { study: OutcomeCaseStudy }) {
+  const warning = !study.slug
+    ? 'This case study has no story page, so the card shows no link.'
+    : study.status !== 'ACTIVE'
+      ? 'This case study is inactive, so the card shows no link until it is active again.'
+      : null;
+
+  return (
+    <div className="rounded-xl border border-cream-300 bg-cream-50 p-4 dark:border-navy-800 dark:bg-navy-950/40">
+      <p className="font-medium text-charcoal dark:text-cream-100">{study.brand}</p>
+      <p className="mt-0.5 text-sm text-charcoal-light dark:text-navy-300">
+        {study.location} · {study.category}
+      </p>
+      {study.slug && (
+        <p className="mt-0.5 text-sm text-charcoal-light dark:text-navy-300">
+          Page: /clients/{study.slug}
+        </p>
+      )}
+      {warning && <p className="mt-2 text-xs text-orange-700 dark:text-orange-400">{warning}</p>}
+      <Link
+        to={`/cms/clients/cases-section/${study.id}`}
+        className="mt-3 inline-block text-xs font-semibold text-orange-700 hover:underline dark:text-orange-400"
+      >
+        Edit these details in the case study
+      </Link>
+    </div>
   );
 }
 

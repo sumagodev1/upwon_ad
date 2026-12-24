@@ -125,7 +125,7 @@ export default function OutcomeEntryViewPage() {
               <p className="mt-4 rounded-xl border border-cream-300 p-3.5 text-sm italic text-charcoal dark:border-navy-800 dark:text-cream-100">
                 “{entry.quote}”
               </p>
-              {entry.linkLabel && (
+              {entry.linkLabel && entry.storyUrl && (
                 <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-orange-600">
                   {entry.linkLabel}
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -145,6 +145,10 @@ export default function OutcomeEntryViewPage() {
                   {STATUS_LABELS[entry.status]}
                 </ActivePill>
               </ReadOnlyField>
+              <ReadOnlyField
+                label="Case study"
+                value={entry.caseStudy ? entry.caseStudy.brand : 'Not connected'}
+              />
               <ReadOnlyField label="Link address" value={entry.storyUrl} />
               <ReadOnlyField
                 label="Position in section"

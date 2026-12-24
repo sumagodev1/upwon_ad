@@ -285,9 +285,26 @@ export type UpdateTestimonialEntryInput = Partial<CreateTestimonialEntryInput>;
  *
  * No media fields here, unlike the other sections: the accordion is text only.
  */
-/** One card of the "Real Outcomes · Real Businesses" row. */
+/** A case study a "Real Outcomes" card can be connected to. */
+export interface OutcomeCaseStudy {
+  id: string;
+  brand: string;
+  location: string;
+  category: string;
+  /** Null when the case study has no story page. */
+  slug: string | null;
+  status: ContentStatus;
+}
+
+/**
+ * One card of the "Real Outcomes · Real Businesses" row. A connected card's
+ * brand, location, category and storyUrl come from its case study.
+ */
 export interface OutcomeEntry {
   id: string;
+  /** Null for a card written by hand. */
+  caseId: string | null;
+  caseStudy: OutcomeCaseStudy | null;
   brand: string;
   location: string;
   category: string;
@@ -306,6 +323,8 @@ export interface OutcomeEntry {
 }
 
 export interface CreateOutcomeEntryInput {
+  /** When set, the server takes brand, location, category and storyUrl from it. */
+  caseId: string | null;
   brand: string;
   location: string;
   category: string;
